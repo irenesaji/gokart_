@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import {Saira} from "next/font/google";
+import {Saira, Geist, Geist_Mono} from "next/font/google";
 import "./globals.css";
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
@@ -9,6 +9,16 @@ const saira = Saira({
   subsets: ['latin'], // Specify the necessary subsets (e.g., 'latin')
   weight: ['400', '700'], // Specify desired weights (e.g., '400', '700')
   // You can also add 'display', 'variable', 'fallback', etc. as needed
+});
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
