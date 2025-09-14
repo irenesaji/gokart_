@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import {Saira, Geist, Geist_Mono} from "next/font/google";
+import {Saira, Geist, Geist_Mono, Racing_Sans_One, DM_Sans} from "next/font/google";
 import "./globals.css";
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
@@ -19,6 +19,18 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const racing = Racing_Sans_One({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-racing",
+});
+
+const dmSans = DM_Sans({
+  weight: ["400", "500", "700"],
+  subsets: ["latin"],
+  variable: "--font-sans",
 });
 
 export const metadata: Metadata = {

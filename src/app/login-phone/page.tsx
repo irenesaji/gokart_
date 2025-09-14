@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import supabase from '../../lib/supabase';
-import './login.css';
+import '../login/login.css';
 
 export default function PhoneLoginPage() {
   const router = useRouter();
