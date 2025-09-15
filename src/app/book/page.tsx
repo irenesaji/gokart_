@@ -2,6 +2,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import supabase from "../../lib/supabase";
+import { useLoading } from "../contexts/LoadingContext";
 
 // ✅ Define the type of your table row
 type Ride = {
@@ -23,6 +24,7 @@ type Booking = {
 export default function PackagesSection() {
   const [rides, setRides] = useState<Ride[]>([]);
   const [loading, setLoading] = useState(true);
+  const { setIsPageLoading } = useLoading();
 
   // booking modal states
   const [openBooking, setOpenBooking] = useState(false);
@@ -40,6 +42,9 @@ export default function PackagesSection() {
 
   useEffect(() => {
     const fetchRides = async () => {
+      // Set global loading state
+      setIsPageLoading(true);
+      
       const { data, error } = await supabase
         .from("rides")
         .select("*")
@@ -50,11 +55,19 @@ export default function PackagesSection() {
       } else if (data) {
         setRides(data as Ride[]);
       }
+      
       setLoading(false);
+      // Clear global loading state
+      setIsPageLoading(false);
     };
 
     fetchRides();
-  }, []);
+    
+    // Cleanup function to ensure loading state is cleared
+    return () => {
+      setIsPageLoading(false);
+    };
+  }, [setIsPageLoading]);
 
   // 🔹 Fetch already booked slots whenever date changes
   useEffect(() => {
@@ -94,50 +107,134 @@ export default function PackagesSection() {
       return;
     }
 
-    // Calculate end_time = start_time + ride duration
-    const [hours, minutes] = time.split(":").map(Number);
-    const end = new Date();
-    end.setHours(hours, minutes + selectedRide.duration_minutes);
-    const end_time = `${end.getHours().toString().padStart(2, "0")}:${end
-      .getMinutes()
-      .toString()
-      .padStart(2, "0")}`;
-
-    // 🔹 Check if slot already booked
-    const conflict = bookedSlots.some(
-      (b) =>
-        (time >= b.start_time && time < b.end_time) || // overlaps existing booking
-        (end_time > b.start_time && end_time <= b.end_time)
-    );
-
-    if (conflict) {
-      alert("This slot is already booked. Please choose another time.");
+    // Validate phone number format
+    if (!/^\+?[\d\s\-\(\)]+$/.test(phone)) {
+      alert("Please enter a valid phone number");
       return;
     }
 
-    // Insert booking into supabase table
-    const { error } = await supabase.from("bookings").insert([
-      {
+    // Validate date is not in the past
+    const selectedDate = new Date(date);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    
+    if (selectedDate < today) {
+      alert("Please select a future date");
+      return;
+    }
+
+    try {
+      // Calculate end_time = start_time + ride duration
+      const [hours, minutes] = time.split(":").map(Number);
+      
+      // Validate time format
+      if (isNaN(hours) || isNaN(minutes) || hours < 0 || hours > 23 || minutes < 0 || minutes > 59) {
+        alert("Please enter a valid time");
+        return;
+      }
+      
+      const end = new Date();
+      end.setHours(hours, minutes + selectedRide.duration_minutes);
+      const end_time = `${end.getHours().toString().padStart(2, "0")}:${end
+        .getMinutes()
+        .toString()
+        .padStart(2, "0")}`;
+
+      // 🔹 Check if slot already booked
+      const conflict = bookedSlots.some(
+        (b) =>
+          (time >= b.start_time && time < b.end_time) || // overlaps existing booking
+          (end_time > b.start_time && end_time <= b.end_time)
+      );
+
+      if (conflict) {
+        alert("This slot is already booked. Please choose another time.");
+        return;
+      }
+
+      console.log("Submitting booking with data:", {
         ride_id: selectedRide.ride_id,
+        customer_name: name,
+        customer_phone: phone,
+        customer_location: location,
+        number_of_people: people,
         booking_date: date,
         start_time: time,
         end_time,
         status: "confirmed",
         payment_status: "pending",
-      },
-    ]);
+      });
 
-    if (error) {
-      console.error(error);
-      alert("Booking failed. Try again.");
-      return;
+      // Insert booking into supabase table
+      const { error } = await supabase.from("bookings").insert([
+        {
+          ride_id: selectedRide.ride_id,
+          customer_name: name,
+          customer_phone: phone,
+          customer_location: location,
+          number_of_people: people,
+          booking_date: date,
+          start_time: time,
+          end_time,
+          status: "confirmed",
+          payment_status: "pending",
+        },
+      ]);
+
+      if (error) {
+        console.error("Booking error:", error);
+        alert(`Booking failed: ${error.message || "Unknown error"}. Please try again.`);
+        return;
+      }
+
+      setOpenBooking(false);
+      setSuccessOpen(true);
+    } catch (err) {
+      console.error("Unexpected error:", err);
+      alert("An unexpected error occurred. Please try again.");
     }
-
-    setOpenBooking(false);
-    setSuccessOpen(true);
   };
 
-  if (loading) return <p>Loading rides...</p>;
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-red-950 flex items-center justify-center">
+        <div className="text-center space-y-8">
+          {/* Animated VGO Racing Logo/Text */}
+          <div className="relative">
+            <h1 className="text-6xl md:text-8xl font-bold text-transparent bg-gradient-to-r from-red-500 via-red-600 to-red-700 bg-clip-text animate-pulse">
+              VGO
+            </h1>
+            <p className="text-2xl md:text-3xl text-white font-light tracking-wider mt-2">
+              Racing
+            </p>
+          </div>
+          
+          {/* Loading Spinner */}
+          <div className="relative w-24 h-24 mx-auto">
+            <div className="absolute inset-0 border-4 border-red-500/30 rounded-full"></div>
+            <div className="absolute inset-0 border-4 border-transparent border-t-red-500 rounded-full animate-spin"></div>
+          </div>
+          
+          {/* Loading Text */}
+          <div className="space-y-2">
+            <p className="text-xl text-white/90 animate-pulse">
+              Loading Packages...
+            </p>
+            <p className="text-sm text-gray-400">
+              Preparing your racing experience
+            </p>
+          </div>
+          
+          {/* Animated Dots */}
+          <div className="flex justify-center space-x-2">
+            <div className="w-3 h-3 bg-red-500 rounded-full animate-bounce"></div>
+            <div className="w-3 h-3 bg-red-500 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
+            <div className="w-3 h-3 bg-red-500 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <section id="packages" className="max-w-6xl mx-auto px-6 py-20">

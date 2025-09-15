@@ -1,11 +1,9 @@
 
-* {
+/* Login page wrapper - scoped styles */
+.login-page-wrapper {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-}
-
-body {
   min-height: 100vh;
   background: linear-gradient(135deg, #0a0a0a 0%, #1a0000 25%, #000000 50%, #2a0000 75%, #0f0f0f 100%);
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -13,8 +11,14 @@ body {
   position: relative;
 }
 
-/* Animated Background Particles */
-body::before {
+.login-page-wrapper *,
+.login-page-wrapper *::before,
+.login-page-wrapper *::after {
+  box-sizing: border-box;
+}
+
+/* Animated Background Particles - scoped to login page */
+.login-page-wrapper::before {
   content: '';
   position: fixed;
   top: 0;
@@ -33,8 +37,8 @@ body::before {
   100% { opacity: 0.6; transform: scale(1.05); }
 }
 
-/* Parallax Effect */
-body::after {
+/* Parallax Effect - scoped to login page */
+.login-page-wrapper::after {
   content: '';
   position: fixed;
   top: -10%;
@@ -138,8 +142,8 @@ body::after {
   }
 }
 
-/* Form Wrapper */
-.login-form {
+/* Form Wrapper - scoped to login container */
+.login-container .login-form {
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -147,8 +151,8 @@ body::after {
   position: relative;
 }
 
-/* Input Base Styles */
-.login-form input {
+/* Input Base Styles - scoped to login container */
+.login-container .login-form input {
   padding: 16px 20px;
   font-size: 16px;
   background: rgba(25, 25, 25, 0.7);
@@ -162,13 +166,13 @@ body::after {
   width: 100%;
 }
 
-.login-form input::placeholder {
+.login-container .login-form input::placeholder {
   color: rgba(255, 255, 255, 0.6);
   transition: color 0.3s ease;
 }
 
-/* Focus Effects */
-.login-form input:focus {
+/* Focus Effects - scoped to login container */
+.login-container .login-form input:focus {
   outline: none;
   border-color: #ff0000;
   background: rgba(35, 35, 35, 0.9);
@@ -180,8 +184,8 @@ body::after {
   color: #ffffff;
 }
 
-/* Hover Glow */
-.login-form input:hover {
+/* Hover Glow - scoped to login container */
+.login-container .login-form input:hover {
   border-color: rgba(255, 0, 0, 0.5);
   box-shadow: 
     0 0 15px rgba(255, 0, 0, 0.2),
@@ -189,8 +193,8 @@ body::after {
   transform: translateY(-1px);
 }
 
-/* Button Styles */
-.login-form button {
+/* Button Styles - scoped to login container */
+.login-container .login-form button {
   padding: 16px;
   background: linear-gradient(135deg, #ff0000 0%, #8b0000 50%, #ff0000 100%);
   background-size: 200% 200%;
@@ -208,8 +212,8 @@ body::after {
   width: 100%;
 }
 
-/* Button Disabled */
-.login-form button:disabled {
+/* Button Disabled - scoped to login container */
+.login-container .login-form button:disabled {
   background: linear-gradient(135deg, #333333 0%, #1a1a1a 50%, #333333 100%);
   color: rgba(255, 255, 255, 0.4);
   cursor: not-allowed;
@@ -218,20 +222,20 @@ body::after {
   opacity: 0.6;
 }
 
-.login-form button:disabled:hover {
+.login-container .login-form button:disabled:hover {
   transform: none;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
   background-position: 0% 0%;
 }
 
-/* OTP Button */
-.login-form button[type="button"] {
+/* OTP Button - scoped to login container */
+.login-container .login-form button[type="button"] {
   background: linear-gradient(135deg, #1a1a1a 0%, #333333 50%, #1a1a1a 100%);
   border: 2px solid rgba(255, 0, 0, 0.3);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
 }
 
-.login-form button[type="button"]:hover:not(:disabled) {
+.login-container .login-form button[type="button"]:hover:not(:disabled) {
   background-position: 100% 0%;
   border-color: #ff0000;
   box-shadow: 
@@ -239,14 +243,14 @@ body::after {
     0 0 20px rgba(255, 0, 0, 0.3);
 }
 
-/* Google Button */
-.google-btn {
+/* Google Button - scoped to login container */
+.login-container .google-btn {
   background: linear-gradient(135deg, #1a1a1a 0%, #333333 50%, #1a1a1a 100%) !important;
   border: 2px solid rgba(255, 0, 0, 0.3) !important;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4) !important;
 }
 
-.google-btn:hover:not(:disabled) {
+.login-container .google-btn:hover:not(:disabled) {
   background-position: 100% 0% !important;
   border-color: #ff0000 !important;
   box-shadow: 
@@ -254,8 +258,8 @@ body::after {
     0 0 20px rgba(255, 0, 0, 0.3) !important;
 }
 
-/* Submit Button */
-.login-form button[type="submit"] {
+/* Submit Button - scoped to login container */
+.login-container .login-form button[type="submit"] {
   margin-top: 10px;
   font-size: 18px;
   font-weight: 700;
@@ -263,8 +267,8 @@ body::after {
   letter-spacing: 1px;
 }
 
-/* Button Shine */
-.login-form button::before {
+/* Button Shine - scoped to login container */
+.login-container .login-form button::before {
   content: '';
   position: absolute;
   top: 0;
@@ -275,7 +279,7 @@ body::after {
   transition: left 0.6s ease;
 }
 
-.login-form button:hover:not(:disabled) {
+.login-container .login-form button:hover:not(:disabled) {
   background-position: 100% 0%;
   transform: translateY(-3px) scale(1.02);
   box-shadow: 
@@ -284,19 +288,19 @@ body::after {
   text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
 }
 
-.login-form button:hover:not(:disabled)::before {
+.login-container .login-form button:hover:not(:disabled)::before {
   left: 100%;
 }
 
-.login-form button:active:not(:disabled) {
+.login-container .login-form button:active:not(:disabled) {
   transform: translateY(-1px) scale(1.01);
   transition: transform 0.1s ease;
 }
 
-/* Error */
-.login-error,
-.error,
-p[style*="color: red"] {
+/* Error Messages - scoped to login container */
+.login-container .login-error,
+.login-container .error,
+.login-container p[style*="color: red"] {
   color: #ff6666 !important;
   font-size: 14px;
   text-align: center;
@@ -315,9 +319,9 @@ p[style*="color: red"] {
   to { opacity: 1; transform: scale(1.02);}
 }
 
-/* Success */
-.success,
-p[style*="color: green"] {
+/* Success Messages - scoped to login container */
+.login-container .success,
+.login-container p[style*="color: green"] {
   color: #66ff66 !important;
   font-size: 14px;
   text-align: center;
@@ -331,8 +335,8 @@ p[style*="color: green"] {
   backdrop-filter: blur(10px);
 }
 
-/* OTP Section */
-.otp-section {
+/* OTP Section - scoped to login container */
+.login-container .otp-section {
   border: 2px solid rgba(0, 255, 0, 0.3);
   border-radius: 12px;
   padding: 20px;
@@ -346,37 +350,37 @@ p[style*="color: green"] {
   to {opacity: 1; transform: translateY(0); max-height: 200px;}
 }
 
-/* Register Link */
-p[style*="marginTop"] {
+/* Register Link - scoped to login container */
+.login-container p[style*="marginTop"] {
   margin-top: 20px !important;
   text-align: center;
   color: rgba(255, 255, 255, 0.8);
   padding: 20px;
 }
 
-a[href="/register"] {
+.login-container a[href="/register"] {
   color: #ff6666 !important;
   text-decoration: underline !important;
   transition: all 0.3s ease;
   text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
 }
 
-a[href="/register"]:hover {
+.login-container a[href="/register"]:hover {
   color: #ffffff !important;
   text-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
   text-decoration: none !important;
 }
 
-/* Responsive */
+/* Responsive Design - scoped to login container */
 @media (max-width: 600px) {
   .login-container {margin: 20px; max-width: none;}
-  .login-form {padding: 20px;}
+  .login-container .login-form {padding: 20px;}
   .login-container h2 {padding: 20px 20px 0; font-size: 24px;}
-  .login-form button {font-size: 14px; padding: 14px;}
-  .login-form input {padding: 14px 16px; font-size: 14px;}
+  .login-container .login-form button {font-size: 14px; padding: 14px;}
+  .login-container .login-form input {padding: 14px 16px; font-size: 14px;}
 }
 
-/* Particle Effects */
+/* Particle Effects - scoped to login container */
 .login-container::after {
   content: '';
   position: absolute;
@@ -403,17 +407,17 @@ a[href="/register"]:hover {
 }
 
 /* ============================= */
-/* Custom Phone Input Styling    */
+/* Custom Phone Input Styling - scoped to login container */
 /* ============================= */
-.phone-input-container {
+.login-container .phone-input-container {
   display: flex;
   gap: 10px;
   align-items: center;
   width: 100%;
 }
 
-.phone-input-container select,
-.phone-input-container input[type="tel"] {
+.login-container .phone-input-container select,
+.login-container .phone-input-container input[type="tel"] {
   padding: 16px 20px;
   font-size: 16px;
   background: rgba(25, 25, 25, 0.7);
@@ -425,8 +429,8 @@ a[href="/register"]:hover {
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
-/* Make dropdown smaller */
-.phone-input-container select {
+/* Make dropdown smaller - scoped to login container */
+.login-container .phone-input-container select {
   width: 80px;
   flex-shrink: 0;
   cursor: pointer;
@@ -439,28 +443,28 @@ a[href="/register"]:hover {
   background-repeat: no-repeat;
 }
 
-/* Phone number input expands */
-.phone-input-container input[type="tel"] {
+/* Phone number input expands - scoped to login container */
+.login-container .phone-input-container input[type="tel"] {
   flex: 1;
   min-width: 0;
 }
 
-/* Dropdown options */
-.phone-input-container select option {
+/* Dropdown options - scoped to login container */
+.login-container .phone-input-container select option {
   background: #1a1a1a;
   color: #ffffff;
   border: none;
   padding: 10px;
 }
 
-/* Hover + Focus */
-.phone-input-container select:hover,
-.phone-input-container input[type="tel"]:hover {
+/* Hover + Focus - scoped to login container */
+.login-container .phone-input-container select:hover,
+.login-container .phone-input-container input[type="tel"]:hover {
   border-color: rgba(255, 0, 0, 0.5);
 }
 
-.phone-input-container select:focus,
-.phone-input-container input[type="tel"]:focus {
+.login-container .phone-input-container select:focus,
+.login-container .phone-input-container input[type="tel"]:focus {
   outline: none;
   border-color: #ff0000;
   background: rgba(35, 35, 35, 0.9);

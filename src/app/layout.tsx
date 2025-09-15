@@ -1,8 +1,11 @@
-import type { Metadata } from "next";
+'use client';
+
 import {Saira, Geist, Geist_Mono, Racing_Sans_One, DM_Sans} from "next/font/google";
 import "./globals.css";
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import { usePathname } from 'next/navigation';
+import { LoadingProvider, useLoading } from './contexts/LoadingContext';
 
 
 const saira = Saira({
@@ -33,10 +36,34 @@ const dmSans = DM_Sans({
   variable: "--font-sans",
 });
 
-export const metadata: Metadata = {
-  title: "VGO Racing",
-  description: "Experience speed in every direction!",
-};
+function LayoutContent({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const { isPageLoading } = useLoading();
+  
+  // Hide footer on login and register pages
+  const shouldShowFooter = pathname !== '/login' && pathname !== '/register';
+  
+  // Hide navbar and footer during page loading (like on booking page)
+  const shouldShowNavAndFooter = !isPageLoading;
+  
+  return (
+    <>
+      <html lang="en">
+        <head>
+          <title>VGO Racing</title>
+          <meta name="description" content="Experience speed in every direction!" />
+        </head>
+        <body
+          className={`${saira.className} ${saira.className} antialiased`}
+        >
+          {shouldShowNavAndFooter && <Navbar />}
+          {children}
+          {shouldShowNavAndFooter && shouldShowFooter && <Footer />}
+        </body>
+      </html>
+    </>
+  );
+}
 
 export default function RootLayout({
   children,
@@ -44,14 +71,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${saira.className} ${saira.className} antialiased`}
-      >
-        <Navbar />
-        {children}
-        <Footer />
-      </body>
-    </html>
+    <LoadingProvider>
+      <LayoutContent>{children}</LayoutContent>
+    </LoadingProvider>
   );
 }

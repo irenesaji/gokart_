@@ -1,23 +1,18 @@
 
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
+/* Scope all styles to the register page container */
+.register-page-wrapper {
   min-height: 100vh;
   background: linear-gradient(135deg, #0a0a0a 0%, #1a0000 25%, #000000 50%, #2a0000 75%, #0f0f0f 100%);
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  overflow-x: hidden;
   position: relative;
+  overflow-x: hidden;
 }
 
-/* Animated Background Particles */
-body::before {
+/* Animated Background Particles - scoped to register page */
+.register-page-wrapper::before {
   content: '';
-  position: fixed;
+  position: absolute;
   top: 0;
   left: 0;
   width: 100%;
@@ -34,10 +29,10 @@ body::before {
   100% { opacity: 0.6; transform: scale(1.05); }
 }
 
-/* Parallax Effect */
-body::after {
+/* Parallax Effect - scoped to register page */
+.register-page-wrapper::after {
   content: '';
-  position: fixed;
+  position: absolute;
   top: -10%;
   left: -10%;
   width: 120%;
@@ -110,7 +105,7 @@ body::after {
 }
 
 /* Form Wrapper */
-.space-y-2 {
+.register-container .space-y-2 {
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -118,9 +113,9 @@ body::after {
   position: relative;
 }
 
-/* Input and Select Base Styles */
-input,
-select {
+/* Input and Select Base Styles - scoped to register container */
+.register-container input,
+.register-container select {
   padding: 16px 20px;
   font-size: 16px;
   background: rgba(25, 25, 25, 0.7);
@@ -134,13 +129,13 @@ select {
   width: 100%;
 }
 
-input::placeholder {
+.register-container input::placeholder {
   color: rgba(255, 255, 255, 0.6);
   transition: color 0.3s ease;
 }
 
 /* Select Dropdown Styling */
-select {
+.register-container select {
   cursor: pointer;
   appearance: none;
   background-image: 
@@ -155,20 +150,20 @@ select {
   background-repeat: no-repeat;
 }
 
-select option {
+.register-container select option {
   background: #1a1a1a;
   color: #ffffff;
   border: none;
   padding: 10px;
 }
 
-select option:hover {
+.register-container select option:hover {
   background: rgba(255, 0, 0, 0.2);
 }
 
 /* Enhanced Focus Effects */
-input:focus,
-select:focus {
+.register-container input:focus,
+.register-container select:focus {
   outline: none;
   border-color: #ff0000;
   background: rgba(35, 35, 35, 0.9);
@@ -181,8 +176,8 @@ select:focus {
 }
 
 /* Hover Glow Effect */
-input:hover,
-select:hover {
+.register-container input:hover,
+.register-container select:hover {
   border-color: rgba(255, 0, 0, 0.5);
   box-shadow: 
     0 0 15px rgba(255, 0, 0, 0.2),
@@ -190,8 +185,8 @@ select:hover {
   transform: translateY(-1px);
 }
 
-/* Button Base Styles */
-button {
+/* Button Base Styles - scoped to register container */
+.register-container button {
   padding: 16px;
   background: linear-gradient(135deg, #ff0000 0%, #8b0000 50%, #ff0000 100%);
   background-size: 200% 200%;
@@ -210,7 +205,7 @@ button {
 }
 
 /* Button Disabled State */
-button:disabled {
+.register-container button:disabled {
   background: linear-gradient(135deg, #333333 0%, #1a1a1a 50%, #333333 100%);
   color: rgba(255, 255, 255, 0.4);
   cursor: not-allowed;
@@ -219,20 +214,20 @@ button:disabled {
   opacity: 0.6;
 }
 
-button:disabled:hover {
+.register-container button:disabled:hover {
   transform: none;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
   background-position: 0% 0%;
 }
 
 /* OTP Button Specific Styling */
-button[type="button"] {
+.register-container button[type="button"] {
   background: linear-gradient(135deg, #1a1a1a 0%, #333333 50%, #1a1a1a 100%);
   border: 2px solid rgba(255, 0, 0, 0.3);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
 }
 
-button[type="button"]:hover:not(:disabled) {
+.register-container button[type="button"]:hover:not(:disabled) {
   background-position: 100% 0%;
   border-color: #ff0000;
   box-shadow: 
@@ -241,7 +236,7 @@ button[type="button"]:hover:not(:disabled) {
 }
 
 /* Submit Button (Register) Styling */
-button[type="submit"] {
+.register-container button[type="submit"] {
   margin-top: 10px;
   font-size: 18px;
   font-weight: 700;
@@ -250,7 +245,7 @@ button[type="submit"] {
 }
 
 /* Button Shine Effect */
-button::before {
+.register-container button::before {
   content: '';
   position: absolute;
   top: 0;
@@ -261,7 +256,7 @@ button::before {
   transition: left 0.6s ease;
 }
 
-button:hover:not(:disabled) {
+.register-container button:hover:not(:disabled) {
   background-position: 100% 0%;
   transform: translateY(-3px) scale(1.02);
   box-shadow: 
@@ -270,17 +265,17 @@ button:hover:not(:disabled) {
   text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
 }
 
-button:hover:not(:disabled)::before {
+.register-container button:hover:not(:disabled)::before {
   left: 100%;
 }
 
-button:active:not(:disabled) {
+.register-container button:active:not(:disabled) {
   transform: translateY(-1px) scale(1.01);
   transition: transform 0.1s ease;
 }
 
 /* Loading State Animation */
-button:disabled.loading::after {
+.register-container button:disabled.loading::after {
   content: '';
   position: absolute;
   top: 50%;
@@ -299,9 +294,9 @@ button:disabled.loading::after {
   100% { transform: rotate(360deg); }
 }
 
-/* Error Message Styling */
-p[style*="color: red"],
-.error {
+/* Error Message Styling - scoped to register container */
+.register-container p[style*="color: red"],
+.register-container .error {
   color: #ff6666 !important;
   font-size: 14px;
   text-align: center;
@@ -327,9 +322,9 @@ p[style*="color: red"],
   }
 }
 
-/* Success Message Styling */
-p[style*="color: green"],
-.success {
+/* Success Message Styling - scoped to register container */
+.register-container p[style*="color: green"],
+.register-container .success {
   color: #66ff66 !important;
   font-size: 14px;
   text-align: center;
@@ -355,8 +350,8 @@ p[style*="color: green"],
   }
 }
 
-/* OTP Section Styling */
-.otp-section {
+/* OTP Section Styling - scoped to register container */
+.register-container .otp-section {
   border: 2px solid rgba(0, 255, 0, 0.3);
   border-radius: 12px;
   padding: 20px;
@@ -378,64 +373,65 @@ p[style*="color: green"],
   }
 }
 
-/* Login Link Styling */
-p[style*="marginTop"] {
+/* Login Link Styling - scoped to register container */
+.register-container p[style*="marginTop"] {
   margin-top: 20px !important;
   text-align: center;
   color: rgba(255, 255, 255, 0.8);
   padding: 20px;
 }
 
-a[href="/login"] {
+.register-container a[href="/login"] {
   color: #ff6666 !important;
   text-decoration: underline !important;
   transition: all 0.3s ease;
   text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
 }
 
-a[href="/login"]:hover {
+.register-container a[href="/login"]:hover {
   color: #ffffff !important;
   text-shadow: 0 0 20px rgba(255, 0, 0, 0.8);
   text-decoration: none !important;
 }
 
-/* Form Validation Visual Feedback */
-input:invalid {
+/* Form Validation Visual Feedback - scoped to register container */
+.register-container input:invalid {
   border-color: rgba(255, 100, 100, 0.5);
   box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
 }
 
-input:valid {
+.register-container input:valid {
   border-color: rgba(100, 255, 100, 0.3);
 }
 
-select:valid {
+.register-container select:valid {
   border-color: rgba(100, 255, 100, 0.3);
 }
 
-/* Responsive Design */
+/* Responsive Design - scoped to register container */
 @media (max-width: 600px) {
   .register-container {
     margin: 20px;
     max-width: none;
   }
   
-  .space-y-2 {
+  .register-container .space-y-2 {
     padding: 20px;
   }
   
-  button {
+  .register-container button {
     font-size: 14px;
     padding: 14px;
   }
   
-  input, select {
+  .register-container input, 
+  .register-container select {
     padding: 14px 16px;
     font-size: 14px;
   }
 }
 
-/* Additional Particle Effects (CSS-only) */
+/* Additional Particle Effects (CSS-only) - scoped to register container */
 .register-container::after {
   content: '';
   position: absolute;
@@ -471,18 +467,18 @@ select:valid {
 /* Custom Phone Input Styling    */
 /* ============================= */
 
-.phone-input-container {
+.register-container .phone-input-container {
   display: flex;
   gap: 10px;
   align-items: center;
   width: 100%;
 }
 
-.phone-input-container select {
+.register-container .phone-input-container select {
   width: 80px; /* dropdown stays small */
   flex-shrink: 0;
 }
 
-.phone-input-container input[type="tel"] {
+.register-container .phone-input-container input[type="tel"] {
   flex: 1; /* phone number input expands wide */
 }

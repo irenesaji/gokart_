@@ -76,71 +76,73 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="login-container">
-      <h2>Login</h2>
-      
-      <form className="login-form" onSubmit={(e) => e.preventDefault()}>
-        {/* ✅ PhoneInput (dropdown smaller, input wider) */}
-        <PhoneInput
-          value={phone}
-          onChange={setPhone}
-          disabled={loading}
-        />
+    <div className="login-page-wrapper">
+      <div className="login-container">
+        <h2>Login</h2>
+        
+        <form className="login-form" onSubmit={(e) => e.preventDefault()}>
+          {/* ✅ PhoneInput (dropdown smaller, input wider) */}
+          <PhoneInput
+            value={phone}
+            onChange={setPhone}
+            disabled={loading}
+          />
 
-        {!otpSent ? (
-          <button 
-            type="button"
-            onClick={handleSendOtp} 
-            disabled={loading || !phone}
-            className={loading ? 'loading' : ''}
-          >
-            {loading ? 'Sending...' : 'Send OTP'}
-          </button>
-        ) : (
-          <div className="otp-section">
-            <input
-              type="text"
-              placeholder="Enter OTP"
-              value={otp}
-              onChange={(e) => setOtp(e.target.value)}
-              required
-              disabled={loading}
-            />
+          {!otpSent ? (
             <button 
-              type="submit"
-              onClick={handleVerifyOtp} 
-              disabled={loading || !otp}
+              type="button"
+              onClick={handleSendOtp} 
+              disabled={loading || !phone}
               className={loading ? 'loading' : ''}
             >
-              {loading ? 'Verifying...' : 'Verify & Login'}
+              {loading ? 'Sending...' : 'Send OTP'}
             </button>
-          </div>
-        )}
+          ) : (
+            <div className="otp-section">
+              <input
+                type="text"
+                placeholder="Enter OTP"
+                value={otp}
+                onChange={(e) => setOtp(e.target.value)}
+                required
+                disabled={loading}
+              />
+              <button 
+                type="submit"
+                onClick={handleVerifyOtp} 
+                disabled={loading || !otp}
+                className={loading ? 'loading' : ''}
+              >
+                {loading ? 'Verifying...' : 'Verify & Login'}
+              </button>
+            </div>
+          )}
 
-        <button 
-          type="button"
-          onClick={handleGoogleLogin} 
-          disabled={loading}
-          className="google-btn"
-        >
-          {loading ? 'Signing in...' : 'Sign in with Google'}
-        </button>
+          <button 
+            type="button"
+            onClick={handleGoogleLogin} 
+            disabled={loading}
+            className="google-btn"
+          >
+            {loading ? 'Signing in...' : 'Sign in with Google'}
+          </button>
 
-        {error && <div className="login-error">{error}</div>}
-        {otpSent && !error && <div className="success">OTP sent to your phone number!</div>}
-      </form>
+          {error && <div className="login-error">{error}</div>}
+          {otpSent && !error && <div className="success">OTP sent to your phone number!</div>}
+        </form>
 
-      <p style={{ marginTop: '20px', textAlign: 'center', color: 'rgba(255, 255, 255, 0.8)', padding: '20px' }}>
-        New user?{' '}
-        <a href="/register" style={{ 
-          color: '#ff6666', 
-          textDecoration: 'underline',
-          textShadow: '0 0 10px rgba(255, 0, 0, 0.5)',
-          transition: 'all 0.3s ease'
-        }}>
-          Register
-        </a>
-      </p>
+        <p style={{ marginTop: '20px', textAlign: 'center', color: 'rgba(255, 255, 255, 0.8)', padding: '20px' }}>
+          New user?{' '}
+          <a href="/register" style={{ 
+            color: '#ff6666', 
+            textDecoration: 'underline',
+            textShadow: '0 0 10px rgba(255, 0, 0, 0.5)',
+            transition: 'all 0.3s ease'
+          }}>
+            Register
+          </a>
+        </p>
+      </div>
     </div>
   );
 }
