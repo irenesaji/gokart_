@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import supabase from '../../lib/supabase';
 import './login.css';
@@ -13,6 +13,32 @@ export default function LoginPage() {
   const [otpSent, setOtpSent] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [resendTimer, setResendTimer] = useState(0);
+  const [canResend, setCanResend] = useState(true);
+
+  // Countdown timer effect
+  useEffect(() => {
+    let interval: NodeJS.Timeout;
+    if (resendTimer > 0) {
+      interval = setInterval(() => {
+        setResendTimer((prev) => {
+          if (prev <= 1) {
+            setCanResend(true);
+            return 0;
+          }
+          return prev - 1;
+        });
+      }, 1000);
+    }
+    return () => {
+      if (interval) clearInterval(interval);
+    };
+  }, [resendTimer]);
+
+  const startResendTimer = () => {
+    setResendTimer(60);
+    setCanResend(false);
+  };
 
   const handleSendOtp = async () => {
     setError('');
@@ -38,6 +64,24 @@ export default function LoginPage() {
       setError(error.message);
     } else {
       setOtpSent(true);
+      startResendTimer(); // Start the 60-second countdown
+    }
+    setLoading(false);
+  };
+
+  const handleResendOtp = async () => {
+    if (!canResend) return;
+    
+    setError('');
+    setLoading(true);
+
+    const { error } = await supabase.auth.signInWithOtp({ phone });
+
+    if (error) {
+      setError(error.message);
+    } else {
+      setError('');
+      startResendTimer(); // Restart the countdown
     }
     setLoading(false);
   };
@@ -115,6 +159,18 @@ export default function LoginPage() {
               >
                 {loading ? 'Verifying...' : 'Verify & Login'}
               </button>
+              
+              {/* Resend OTP Button */}
+              <div className="resend-section">
+                <button 
+                  type="button"
+                  onClick={handleResendOtp} 
+                  disabled={!canResend || loading}
+                  className="resend-btn"
+                >
+                  {canResend ? 'Resend OTP' : `Resend in ${resendTimer}s`}
+                </button>
+              </div>
             </div>
           )}
 

@@ -240,18 +240,7 @@ export default function AccountPage() {
               )}
             </div>
 
-            {/* Email */}
-            <div>
-              <label className="block text-gray-300 text-sm font-medium mb-2">
-                Email Address
-              </label>
-              <p className="text-white bg-gray-800/50 rounded-lg px-4 py-3">
-                {profile?.email}
-              </p>
-              <p className="text-gray-500 text-xs mt-1">
-                Email cannot be changed
-              </p>
-            </div>
+           
 
             {/* Phone */}
             <div>

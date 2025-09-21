@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import supabase from '../../lib/supabase';
 import Link from "next/link";
@@ -27,6 +27,32 @@ export default function RegisterPage() {
   const [otpLoading, setOtpLoading] = useState(false);
   const [verifyLoading, setVerifyLoading] = useState(false);
   const [otpSuccess, setOtpSuccess] = useState("");
+  const [resendTimer, setResendTimer] = useState(0);
+  const [canResend, setCanResend] = useState(true);
+
+  // Countdown timer effect
+  useEffect(() => {
+    let interval: NodeJS.Timeout;
+    if (resendTimer > 0) {
+      interval = setInterval(() => {
+        setResendTimer((prev) => {
+          if (prev <= 1) {
+            setCanResend(true);
+            return 0;
+          }
+          return prev - 1;
+        });
+      }, 1000);
+    }
+    return () => {
+      if (interval) clearInterval(interval);
+    };
+  }, [resendTimer]);
+
+  const startResendTimer = () => {
+    setResendTimer(60);
+    setCanResend(false);
+  };
 
   const isFormComplete =
     formData.full_name &&
@@ -79,6 +105,33 @@ export default function RegisterPage() {
       } else {
         setOtpSent(true);
         setOtpSuccess("OTP sent successfully to your phone.");
+        startResendTimer(); // Start the 60-second countdown
+      }
+    } catch (err) {
+      setError("An unexpected error occurred. Please try again.");
+    } finally {
+      setOtpLoading(false);
+    }
+  };
+
+  const handleResendOTP = async () => {
+    if (!canResend) return;
+    
+    setError("");
+    setOtpSuccess("");
+    setOtpLoading(true);
+
+    try {
+      const { error: otpError } = await supabase.auth.signInWithOtp({
+        phone: formData.phone,
+      });
+
+      if (otpError) {
+        setError(otpError.message);
+      } else {
+        setError("");
+        setOtpSuccess("OTP resent successfully!");
+        startResendTimer(); // Restart the countdown
       }
     } catch (err) {
       setError("An unexpected error occurred. Please try again.");
@@ -168,38 +221,9 @@ export default function RegisterPage() {
   };
 
   return (
-    <div
-      className="register-container"
-      style={{
-        maxWidth: "480px",
-        margin: "50px auto",
-        padding: "30px",
-        background: "rgba(15, 15, 15, 0.4)",
-        borderRadius: "20px",
-        border: "2px solid rgba(255, 0, 0, 0.2)",
-      }}
-    >
-      <h2
-        style={{
-          color: "#ffffff",
-          textAlign: "center",
-          marginBottom: "30px",
-          fontSize: "32px",
-          fontWeight: "800",
-          textTransform: "uppercase",
-          letterSpacing: "3px",
-          textShadow:
-            "0 0 20px rgba(255, 0, 0, 0.8), 0 0 40px rgba(255, 0, 0, 0.4)",
-          background:
-            "linear-gradient(135deg, #ffffff 0%, #ff6666 50%, #ffffff 100%)",
-          WebkitBackgroundClip: "text",
-          WebkitTextFillColor: "transparent",
-          backgroundClip: "text",
-          position: "relative",
-        }}
-      >
-        Register
-      </h2>
+    <div className="register-page-wrapper">
+      <div className="register-container">
+        <h2>Register</h2>
       <form
         onSubmit={handleRegister}
         className="space-y-2"
@@ -253,6 +277,18 @@ export default function RegisterPage() {
             >
               {verifyLoading ? "Verifying..." : "Verify OTP"}
             </button>
+            
+            {/* Resend OTP Button */}
+            <div className="resend-section">
+              <button 
+                type="button"
+                onClick={handleResendOTP} 
+                disabled={!canResend || otpLoading}
+                className="resend-btn"
+              >
+                {canResend ? 'Resend OTP' : `Resend in ${resendTimer}s`}
+              </button>
+            </div>
           </div>
         )}
 
@@ -330,6 +366,7 @@ export default function RegisterPage() {
         </Link>
       </p>
          
+      </div>
     </div>
   );
 }

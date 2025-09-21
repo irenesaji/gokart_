@@ -347,7 +347,53 @@
 
 @keyframes otpSectionSlide {
   from {opacity: 0; transform: translateY(-20px); max-height: 0;}
-  to {opacity: 1; transform: translateY(0); max-height: 200px;}
+  to {opacity: 1; transform: translateY(0); max-height: 300px;}
+}
+
+/* Resend Section - scoped to login container */
+.login-container .resend-section {
+  margin-top: 15px;
+  text-align: center;
+  padding-top: 15px;
+  border-top: 1px solid rgba(0, 255, 0, 0.2);
+}
+
+/* Resend Button - scoped to login container */
+.login-container .resend-btn {
+  background: linear-gradient(135deg, #1a1a1a 0%, #333333 50%, #1a1a1a 100%) !important;
+  border: 2px solid rgba(255, 0, 0, 0.3) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4) !important;
+  font-size: 14px !important;
+  padding: 12px 20px !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+  transition: all 0.3s ease !important;
+  text-transform: none !important;
+  letter-spacing: 0.5px !important;
+}
+
+.login-container .resend-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #333333 0%, #555555 50%, #333333 100%) !important;
+  border-color: #ff0000 !important;
+  box-shadow: 
+    0 6px 20px rgba(0, 0, 0, 0.6),
+    0 0 15px rgba(255, 0, 0, 0.3) !important;
+  color: #ffffff !important;
+  transform: translateY(-2px) scale(1.02) !important;
+}
+
+.login-container .resend-btn:disabled {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #1a1a1a 100%) !important;
+  border-color: rgba(255, 0, 0, 0.2) !important;
+  color: rgba(255, 255, 255, 0.4) !important;
+  cursor: not-allowed !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+  transform: none !important;
+  opacity: 0.6 !important;
+}
+
+.login-container .resend-btn:disabled:hover {
+  transform: none !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
 }
 
 /* Register Link - scoped to login container */
