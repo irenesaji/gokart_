@@ -43,8 +43,10 @@ const SidebarLayout = ({ children }: SidebarLayoutProps) => {
     loadUser();
   }, []);
 
-  const handleLogout = () => {
-    // Add Supabase logout logic here
+  const handleLogout = async () => {
+    try {
+      await supabase.auth.signOut();
+    } catch {}
     router.push("/login");
   };
 
