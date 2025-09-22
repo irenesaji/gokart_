@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { ReactNode, useState } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import {
   FiUser,
   FiCreditCard,
@@ -13,6 +13,7 @@ import {
   FiMessageCircle,
   FiUsers,
 } from "react-icons/fi";
+import supabase from "@/lib/supabase";
 
 type SidebarLayoutProps = {
   children: ReactNode;
@@ -21,6 +22,26 @@ type SidebarLayoutProps = {
 const SidebarLayout = ({ children }: SidebarLayoutProps) => {
   const router = useRouter();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [displayName, setDisplayName] = useState<string>("Username");
+  const [displaySub, setDisplaySub] = useState<string>("");
+
+  useEffect(() => {
+    const loadUser = async () => {
+      try {
+        const { data } = await supabase.auth.getUser();
+        const user = data.user;
+        if (user) {
+          const fullName = (user.user_metadata && (user.user_metadata.full_name || user.user_metadata.name)) || "";
+          const email = user.email || "";
+          setDisplayName(fullName || email || "User");
+          setDisplaySub(fullName ? email : "");
+        }
+      } catch {
+        // ignore
+      }
+    };
+    loadUser();
+  }, []);
 
   const handleLogout = () => {
     // Add Supabase logout logic here
@@ -121,8 +142,12 @@ const SidebarLayout = ({ children }: SidebarLayoutProps) => {
                 <FiUser className="text-white" size={20} />
               </div>
               <div>
-                <p className="text-white font-medium">Username</p>
-                <p className="text-gray-400 text-sm"></p>
+                <p className="text-white font-medium">{displayName}</p>
+                {displaySub ? (
+                  <p className="text-gray-400 text-sm">{displaySub}</p>
+                ) : (
+                  <p className="text-gray-400 text-sm"></p>
+                )}
               </div>
             </div>
           </div>
