@@ -60,7 +60,7 @@ export default function Navbar() {
           <div className="relative ml-2">
             <button 
               onClick={toggleLanguageMenu}
-              className="flex items-center gap-1 px-3 py-1 rounded-md hover:bg-white/10 transition-colors"
+              className="flex items-center gap-1 px-3 py-1 rounded-md hover:bg-white/10 transition-colors cursor-pointer"
               aria-label="Language selector"
             >
               <Globe size={16} />
@@ -95,12 +95,12 @@ export default function Navbar() {
 
           <div className="flex space-x-2 ml-4">
             <Link href="/login">
-              <Button className="text-xs sm:text-sm">
+              <Button className="text-xs sm:text-sm cursor-pointer">
                 Login
               </Button>
             </Link>
             <Link href="/register">
-              <Button className="text-xs sm:text-sm">
+              <Button className="text-xs sm:text-sm cursor-pointer">
                 Register
               </Button>
             </Link>

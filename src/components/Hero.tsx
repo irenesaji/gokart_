@@ -22,8 +22,8 @@ export default function Hero() {
             Book your next go-karting adventure now and feel the adrenaline rush like never before!
         </p>
         <div className="flex gap-4 justify-center mt-4 sm:mt-6 md:mt-8">
-            <Button className="transform transition-transform duration-300 hover:scale-110">
-            <Link href="/book" className="text-black w-36 h-12 flex items-center justify-center transition-all duration-300">Book Now</Link>
+            <Button className="p-7">
+                <Link href="/book">Book Now</Link>
             </Button>
         </div>
         </div>
