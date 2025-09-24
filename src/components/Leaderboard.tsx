@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import Modal from './Modal'
-import { Button } from '@/app/components/button'
+import { Button } from '@/components/ui/button'
 
 interface Racer {
   position: number
@@ -99,7 +99,6 @@ export default function Leaderboard({
           {showViewAll && (
             <div className="p-0 text-center">
               <Button
-                variant="outline"
                 onClick={() => setModalOpen(true)}
                 className="border-red-500 bg-gradient-to-bl from-red-500 to-rose-950 text-primary w-full h-12 rounded-none hover:text-primary hover:scale-110 cursor-pointer hover:from-50%"
               >

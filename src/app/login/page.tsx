@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import supabase from '../../lib/supabase';
 import './login.css';
-import PhoneInput from "../components/PhoneInput"; 
+import PhoneInput from "@/components/PhoneInput"; 
 
 export default function LoginPage() {
   const router = useRouter();

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from "react";
-import { Button } from "@/app/components/button";
+import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 
@@ -99,8 +99,7 @@ export default function UpcomingEvents() {
                   </div>
                   
                   <Button 
-                    variant="outline" 
-                    className="mt-4 w-full max-w-xs mx-auto opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-black cursor-pointer"
+                    className="mt-4 w-full max-w-xs mx-auto opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/90 hover:bg-white text-black border border-gray-300 cursor-pointer"
                   >
                     Learn More
                   </Button>

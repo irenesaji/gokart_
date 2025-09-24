@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Button } from "@/app/components/button";
+import { Button } from "@/components/ui/button";
 import { LightningBoltIcon, GaugeIcon, ShieldIcon, PersonIcon, MapPinIcon, LoopIcon, TimerIcon, SafetyIcon} from './icons';
 
 export default function Hero() {
@@ -22,7 +22,7 @@ export default function Hero() {
             Book your next go-karting adventure now and feel the adrenaline rush like never before!
         </p>
         <div className="flex gap-4 justify-center mt-4 sm:mt-6 md:mt-8">
-            <Button asChild variant="default" size="lg" className="transform transition-transform duration-300 hover:scale-110">
+            <Button className="transform transition-transform duration-300 hover:scale-110">
             <Link href="/book" className="text-black w-36 h-12 flex items-center justify-center transition-all duration-300">Book Now</Link>
             </Button>
         </div>

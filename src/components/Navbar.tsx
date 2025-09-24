@@ -1,7 +1,7 @@
 'use client'
 import Image from "next/image";
 import Link from 'next/link'
-import { Button } from '@/app/components/button'
+import { Button } from '@/components/ui/button'
 import { Menu, X, ChevronDown, Globe } from 'lucide-react'
 import { useState, useEffect } from 'react'
 
@@ -94,12 +94,16 @@ export default function Navbar() {
           </div>
 
           <div className="flex space-x-2 ml-4">
-            <Button asChild variant="default" className="text-xs sm:text-sm">
-              <Link href="/login">Login</Link>
-            </Button>
-            <Button asChild variant="default" className="text-xs sm:text-sm">
-              <Link href="/register">Register</Link>
-            </Button>
+            <Link href="/login">
+              <Button className="text-xs sm:text-sm">
+                Login
+              </Button>
+            </Link>
+            <Link href="/register">
+              <Button className="text-xs sm:text-sm">
+                Register
+              </Button>
+            </Link>
           </div>
         </div>
 
@@ -208,24 +212,22 @@ export default function Navbar() {
             </div>
 
             <div className="flex flex-col space-y-4 mt-4 w-full max-w-xs px-4">
-              <Button 
-                asChild 
-                variant="secondary" 
-                size="lg"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full"
-              >
-                <Link href="/login">Login</Link>
-              </Button>
-              <Button 
-                asChild 
-                variant="default" 
-                size="lg"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full"
-              >
-                <Link href="/register">Register</Link>
-              </Button>
+              <Link href="/login">
+                <Button 
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full py-3 px-6"
+                >
+                  Login
+                </Button>
+              </Link>
+              <Link href="/register">
+                <Button 
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full py-3 px-6"
+                >
+                  Register
+                </Button>
+              </Link>
             </div>
           </div>
           <div className="absolute bottom-16 flex items-center space-x-4 text-white opacity-50 text-sm">

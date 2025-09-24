@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/button"; // make sure this exists
+import { Button } from "@/components/ui/button"; // make sure this exists
 
 // Card Components
 function Card({ className, ...props }: React.ComponentProps<"div">) {

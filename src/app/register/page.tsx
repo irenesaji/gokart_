@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import supabase from '../../lib/supabase';
 import Link from "next/link";
-import PhoneInput from "../components/PhoneInput"; 
+import PhoneInput from "@/components/PhoneInput"; 
 
 import "./register.css"; // Assuming you have a CSS file for styles
 
