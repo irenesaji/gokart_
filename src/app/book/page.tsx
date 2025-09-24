@@ -2,7 +2,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import supabase from "../../lib/supabase";
-import { useLoading } from "../contexts/LoadingContext";
+
 
 // ✅ Define the type of your table row
 type Ride = {
@@ -24,7 +24,6 @@ type Booking = {
 export default function PackagesSection() {
   const [rides, setRides] = useState<Ride[]>([]);
   const [loading, setLoading] = useState(true);
-  const { setIsPageLoading } = useLoading();
 
   // booking modal states
   const [openBooking, setOpenBooking] = useState(false);
@@ -42,9 +41,6 @@ export default function PackagesSection() {
 
   useEffect(() => {
     const fetchRides = async () => {
-      // Set global loading state
-      setIsPageLoading(true);
-      
       const { data, error } = await supabase
         .from("rides")
         .select("*")
@@ -57,17 +53,10 @@ export default function PackagesSection() {
       }
       
       setLoading(false);
-      // Clear global loading state
-      setIsPageLoading(false);
     };
 
     fetchRides();
-    
-    // Cleanup function to ensure loading state is cleared
-    return () => {
-      setIsPageLoading(false);
-    };
-  }, [setIsPageLoading]);
+  }, []);
 
   // 🔹 Fetch already booked slots whenever date changes
   useEffect(() => {
