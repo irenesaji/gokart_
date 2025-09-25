@@ -40,19 +40,19 @@ export default function Navbar() {
 
         {/* Desktop Nav Links */}
         <div className="hidden md:flex items-center space-x-6 lg:space-x-10 ml-auto text-white">
-          <Link href="/book" className="text-sm font-medium hover:text-primary transition-colors">
+          <Link href="/book" className="relative text-sm font-medium transition-all duration-300 hover:scale-105 hover:drop-shadow-[0_0_8px_rgba(239,68,68,0.6)] before:absolute before:bottom-0 before:left-0 before:w-0 before:h-0.5 before:bg-gradient-to-r before:from-red-400 before:to-neutral-50 before:transition-all before:duration-300 hover:before:w-full">
             Book Now
           </Link>
-          <Link href="/competition" className="text-sm font-medium hover:text-primary transition-colors">
+          <Link href="/competition" className="relative text-sm font-medium transition-all duration-300 hover:scale-105 hover:drop-shadow-[0_0_8px_rgba(239,68,68,0.6)] before:absolute before:bottom-0 before:left-0 before:w-0 before:h-0.5 before:bg-gradient-to-r before:from-red-400 before:to-neutral-50 before:transition-all before:duration-300 hover:before:w-full">
             Competition
           </Link>
-          <Link href="/vgospace" className="text-sm font-medium hover:text-primary transition-colors">
+          <Link href="/vgospace" className="relative text-sm font-medium transition-all duration-300 hover:scale-105 hover:drop-shadow-[0_0_8px_rgba(239,68,68,0.6)] before:absolute before:bottom-0 before:left-0 before:w-0 before:h-0.5 before:bg-gradient-to-r before:from-red-400 before:to-neutral-50 before:transition-all before:duration-300 hover:before:w-full">
             VGO-Space
           </Link>
-          <Link href="/shop" className="text-sm font-medium hover:text-primary transition-colors">
+          <Link href="/shop" className="relative text-sm font-medium transition-all duration-300 hover:scale-105 hover:drop-shadow-[0_0_8px_rgba(239,68,68,0.6)] before:absolute before:bottom-0 before:left-0 before:w-0 before:h-0.5 before:bg-gradient-to-r before:from-red-400 before:to-neutral-50 before:transition-all before:duration-300 hover:before:w-full">
             Shop
           </Link>
-          <Link href="/contact" className="text-sm font-medium hover:text-primary transition-colors">
+          <Link href="/contact" className="relative text-sm font-medium transition-all duration-300 hover:scale-105 hover:drop-shadow-[0_0_8px_rgba(239,68,68,0.6)] before:absolute before:bottom-0 before:left-0 before:w-0 before:h-0.5 before:bg-gradient-to-r before:from-red-400 before:to-neutral-50 before:transition-all before:duration-300 hover:before:w-full">
             Contact
           </Link>
           
@@ -60,7 +60,7 @@ export default function Navbar() {
           <div className="relative ml-2">
             <button 
               onClick={toggleLanguageMenu}
-              className="flex items-center gap-1 px-3 py-1 rounded-md hover:bg-white/10 transition-colors cursor-pointer"
+              className="flex items-center gap-1 px-3 py-1 rounded-md hover:bg-white/10 hover:scale-105 transition-all duration-300 cursor-pointer"
               aria-label="Language selector"
             >
               <Globe size={16} />
@@ -129,35 +129,35 @@ export default function Navbar() {
           <div className="overflow-y-auto w-full flex flex-col items-center space-y-6">
             <Link 
               href="/book" 
-              className="w-full max-w-xs text-center text-xl font-medium text-white hover:text-red-500 hover:bg-white/85 transition-colors py-4 px-10 shadow-[0_0_15px_2px_rgba(255,0,0,0.4)] border border-red-500 rounded-xl"
+              className="w-full max-w-xs text-center text-xl font-medium text-white hover:text-red-500 hover:bg-white/85 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_25px_4px_rgba(255,0,0,0.6)] transform py-4 px-10 shadow-[0_0_15px_2px_rgba(255,0,0,0.4)] border border-red-500 rounded-xl"
               onClick={() => setMobileMenuOpen(false)}
             >
               Book Now
             </Link>
             <Link 
               href="/competition" 
-              className="w-full max-w-xs text-center text-xl font-medium text-white hover:text-red-500 hover:bg-white/85 transition-colors py-4 px-10 shadow-[0_0_15px_2px_rgba(255,0,0,0.4)] border border-red-500 rounded-xl"
+              className="w-full max-w-xs text-center text-xl font-medium text-white hover:text-red-500 hover:bg-white/85 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_25px_4px_rgba(255,0,0,0.6)] transform py-4 px-10 shadow-[0_0_15px_2px_rgba(255,0,0,0.4)] border border-red-500 rounded-xl"
               onClick={() => setMobileMenuOpen(false)}
             >
               Competition
             </Link>
             <Link 
               href="/vgospace" 
-              className="w-full max-w-xs text-center text-xl font-medium text-white hover:text-red-500 hover:bg-white/85 transition-colors py-4 px-10 shadow-[0_0_15px_2px_rgba(255,0,0,0.4)] border border-red-500 rounded-xl"
+              className="w-full max-w-xs text-center text-xl font-medium text-white hover:text-red-500 hover:bg-white/85 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_25px_4px_rgba(255,0,0,0.6)] transform py-4 px-10 shadow-[0_0_15px_2px_rgba(255,0,0,0.4)] border border-red-500 rounded-xl"
               onClick={() => setMobileMenuOpen(false)}
             >
               VGO-Space
             </Link>
             <Link 
               href="/shop" 
-              className="w-full max-w-xs text-center text-xl font-medium text-white hover:text-red-500 hover:bg-white/85 transition-colors py-4 px-10 shadow-[0_0_15px_2px_rgba(255,0,0,0.4)] border border-red-500 rounded-xl"
+              className="w-full max-w-xs text-center text-xl font-medium text-white hover:text-red-500 hover:bg-white/85 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_25px_4px_rgba(255,0,0,0.6)] transform py-4 px-10 shadow-[0_0_15px_2px_rgba(255,0,0,0.4)] border border-red-500 rounded-xl"
               onClick={() => setMobileMenuOpen(false)}
             >
               Shop
             </Link>
             <Link 
               href="/contact" 
-              className="w-full max-w-xs text-center text-xl font-medium text-white hover:text-red-500 hover:bg-white/85 transition-colors py-4 px-10 shadow-[0_0_15px_2px_rgba(255,0,0,0.4)] border border-red-500 rounded-xl"
+              className="w-full max-w-xs text-center text-xl font-medium text-white hover:text-red-500 hover:bg-white/85 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_25px_4px_rgba(255,0,0,0.6)] transform py-4 px-10 shadow-[0_0_15px_2px_rgba(255,0,0,0.4)] border border-red-500 rounded-xl"
               onClick={() => setMobileMenuOpen(false)}
             >
               Contact
