@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
-import Modal from './Modal'
+import Modal from '@/components/Modal'
 
 interface Racer {
   position: number

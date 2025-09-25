@@ -1,8 +1,6 @@
 'use client'
-import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from 'react'
-import { ClientRequest } from "node:http";
 
 export default function Partnerships() {
   const [radius, setRadius] = useState(150);

@@ -1,11 +1,11 @@
 "use client";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import supabase from '../../lib/supabase';
+import supabase from '@/lib/supabase';
 import Link from "next/link";
 import PhoneInput from "@/components/PhoneInput"; 
 
-import "./register.css"; // Assuming you have a CSS file for styles
+import "@/app/register/register.css"; // Assuming you have a CSS file for styles
 
 export default function RegisterPage() {
   const router = useRouter();

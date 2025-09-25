@@ -1,8 +1,8 @@
 'use client';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import supabase from '../../lib/supabase';
-import '../login/login.css';
+import supabase from '@/lib/supabase';
+import '@/app/login/login.css';
 
 export default function PhoneLoginPage() {
   const router = useRouter();

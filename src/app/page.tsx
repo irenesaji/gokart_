@@ -1,14 +1,14 @@
 
-import Leaderboard from "../components/Leaderboard";
-import WhatsAppButton from "../components/WhatsAppButton";
-import PricingSection from '../components/PricingSection';
-import UpcomingEvents from "../components/Slideshow";
-import Partnerships from "../components/Partnerships";
-import Gallery from "../components/Gallery";
-import CarAndTrackDetails from "../components/CarAndTrackDetails";
-import Testimonials from "../components/Testimonials";
-import Map from "../components/Map";
-import Hero from "../components/Hero";
+import Leaderboard from "@/components/Leaderboard";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import PricingSection from '@/components/PricingSection';
+import UpcomingEvents from "@/components/Slideshow";
+import Partnerships from "@/components/Partnerships";
+import Gallery from "@/components/Gallery";
+import CarAndTrackDetails from "@/components/CarAndTrackDetails";
+import Testimonials from "@/components/Testimonials";
+import Map from "@/components/Map";
+import Hero from "@/components/Hero";
 
 const leaderboardData = [
   { position: 1, name: "Rahul Sharma", pfp: "/racers/pfp1.png", score: 42 },

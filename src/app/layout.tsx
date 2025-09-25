@@ -1,7 +1,7 @@
 import {Saira, Geist, Geist_Mono, Racing_Sans_One, DM_Sans} from "next/font/google";
-import "./globals.css";
-import Navbar from '../components/Navbar'
-import Footer from '../components/Footer';
+import "@/app/globals.css";
+import Navbar from '@/components/Navbar'
+import Footer from '@/components/Footer';
 
 
 const saira = Saira({

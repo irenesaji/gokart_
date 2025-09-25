@@ -1,6 +1,3 @@
-import Link from 'next/link'
-import Image from 'next/image'
-import { LightningBoltIcon, GaugeIcon, ShieldIcon, PersonIcon, MapPinIcon, LoopIcon, TimerIcon, SafetyIcon} from './icons';
 
 export default function Testimonials() {
   return (
