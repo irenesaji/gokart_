@@ -183,7 +183,7 @@ export default function PackagesSection() {
               className="bg-gradient-to-b from-gray-800/80 to-gray-900/80 p-8 rounded-xl hover:scale-105 transition-all duration-300 shadow-xl cursor-pointer border border-gray-700/50 hover:border-red-500/50 backdrop-blur-sm group"
             >
               <div className="space-y-4">
-                <h3 className="text-2xl font-semibold group-hover:text-red-400 transition-colors">
+                <h3 className="text-2xl font-semibold group-hover:text-red-400 transition-colors text-white">
                   {ride.ride_name}
                 </h3>
                 <p className="text-gray-300">{ride.description}</p>
