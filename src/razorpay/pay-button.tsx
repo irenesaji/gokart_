@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { onPay, verifyPayment } from "./razorpay";
-import { RazorpayResponseType } from "./razorpay";
+import { onPay, verifyPayment ,RazorpayResponseType} from "./razorpay";
 import { toast } from "sonner";
+import Link from "next/link";
 
 type PayButtonProps = {
   rideId: string;
@@ -11,6 +11,12 @@ type PayButtonProps = {
   disabled?: boolean;
   beforePayment?: () => Promise<boolean> | boolean; // ✅ new hook
 };
+
+const handleSignIn = () => {
+  if (typeof window !== 'undefined') {
+    localStorage.setItem('previousRoute', window.location.pathname);
+  }
+}
 
 /**
  * PayButton for booking rides. Accepts booking details and amount, and handles payment flow.
@@ -90,13 +96,21 @@ export default function PayButton({
     }
   };
 
-  return (
+  return userId ? (
     <button
-      className="w-full bg-green-600 text-white py-2 rounded hover:scale-105 transition disabled:opacity-50"
+      className="w-full bg-green-600 text-white py-3 rounded-lg font-semibold mt-2 hover:scale-105 transition disabled:opacity-50 shadow-lg"
       disabled={isLoading || disabled}
       onClick={handlePayment}
     >
       {isLoading ? "Processing..." : "Pay & Confirm"}
     </button>
+  ) : (
+    <Link
+      href="/login?redirectTo=/book"
+      onClick={handleSignIn}
+      className="w-full bg-gradient-to-r from-red-500 to-red-600 text-white py-3 mt-2 rounded-lg font-semibold hover:scale-105 transition flex items-center justify-center shadow-lg"
+    >
+      Sign in to Book
+    </Link>
   );
 }
