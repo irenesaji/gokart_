@@ -34,10 +34,25 @@ export default function GoogleCallbackPage() {
           ]);
         }
 
-        router.push('/dashboard');
-      } else {
-        router.push('/login');
+        let redirectTo = "/dashboard"; // default redirect
+
+      if (typeof window !== "undefined") {
+        const previousRoute = localStorage.getItem("previousRoute");
+        console.log("Previous Route:", previousRoute);
+        if (
+          previousRoute &&
+          !["/login", "/register", "/auth/callback"].includes(previousRoute)
+        ) {
+          redirectTo = previousRoute;
+          // Clear the stored route after using it
+          localStorage.removeItem("previousRoute");
+        }
       }
+
+      router.push(redirectTo);
+    } else {
+      router.push("/login");
+    }
     };
 
     handleCallback();
