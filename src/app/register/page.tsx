@@ -5,17 +5,17 @@ import supabase from '@/lib/supabase';
 import Link from "next/link";
 import PhoneInput from "@/components/PhoneInput"; 
 
-import "@/app/register/register.css"; // Assuming you have a CSS file for styles
+import "@/app/register/register.css"; 
 
 export default function RegisterPage() {
   const router = useRouter();
 
   const [formData, setFormData] = useState({
-    full_name: "",
+    name: "",//Updated Variable
     phone: "",
     age: "",
     gender: "",
-    category: "",
+    role: "",//Updated variable
     city: "",
   });
 
@@ -55,11 +55,11 @@ export default function RegisterPage() {
   };
 
   const isFormComplete =
-    formData.full_name &&
+    formData.name &&
     formData.phone &&
     formData.age &&
     formData.gender &&
-    formData.category &&
+    formData.role &&
     formData.city &&
     otpVerified;
 
@@ -85,7 +85,7 @@ export default function RegisterPage() {
 
     try {
       const { data: existingProfile } = await supabase
-        .from("profiles")
+        .from("users")
         .select("id")
         .eq("phone", formData.phone)
         .single();
@@ -190,14 +190,14 @@ export default function RegisterPage() {
         return;
       }
 
-      const { error: insertError } = await supabase.from("profiles").insert([
+      const { error: insertError } = await supabase.from("users").insert([
         {
-          id: user.id,
-          full_name: formData.full_name,
+          user_id: user.id,
+          name: formData.name,
           phone: formData.phone,
-          age: parseInt(formData.age),
+          age: formData.age,
           gender: formData.gender,
-          category: formData.category,
+          role: formData.role,
           city: formData.city,
         },
       ]);
@@ -232,8 +232,8 @@ export default function RegisterPage() {
         <input
           type="text"
           placeholder="Full Name"
-          value={formData.full_name}
-          onChange={(e) => handleInputChange("full_name", e.target.value)}
+          value={formData.name}
+          onChange={(e) => handleInputChange("name", e.target.value)}
           required
           minLength={2}
           maxLength={50}
@@ -300,7 +300,7 @@ export default function RegisterPage() {
           <option value="">Select Age</option>
           {Array.from({ length: 48 }, (_, i) => i + 13).map((age) => (
             <option key={age} value={age}>
-              {age} years old
+              {age}
             </option>
           ))}
         </select>
@@ -317,8 +317,8 @@ export default function RegisterPage() {
         </select>
 
         <select
-          value={formData.category}
-          onChange={(e) => handleInputChange("category", e.target.value)}
+          value={formData.role}
+          onChange={(e) => handleInputChange("role", e.target.value)}
           required
         >
           <option value="">Select Category</option>
@@ -365,7 +365,6 @@ export default function RegisterPage() {
           Sign In
         </Link>
       </p>
-         
       </div>
     </div>
   );

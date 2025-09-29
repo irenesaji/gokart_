@@ -44,10 +44,10 @@ export default function LoginPage() {
     setError('');
     setLoading(true);
 
-    // Check if phone number exists in profiles
+    // Check if phone number exists in users
     const { data: existingProfile, error: profileError } = await supabase
-      .from('profiles')
-      .select('id')
+      .from('users')
+      .select('user_id')
       .eq('phone', phone)
       .single();
 
