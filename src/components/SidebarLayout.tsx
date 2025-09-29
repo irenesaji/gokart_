@@ -31,10 +31,36 @@ const SidebarLayout = ({ children }: SidebarLayoutProps) => {
         const { data } = await supabase.auth.getUser();
         const user = data.user;
         if (user) {
-          const fullName = (user.user_metadata && (user.user_metadata.full_name || user.user_metadata.name)) || "";
           const email = user.email || "";
-          setDisplayName(fullName || email || "User");
-          setDisplaySub(fullName ? email : "");
+
+          // Try profiles table first for phone-based signups
+          let profileFullName = "";
+          let profilePhone = "";
+          try {
+            const { data: profile } = await supabase
+              .from("profiles")
+              .select("full_name, phone")
+              .eq("id", user.id)
+              .single();
+            if (profile) {
+              profileFullName = (profile as any).full_name || "";
+              profilePhone = (profile as any).phone || "";
+            }
+          } catch {}
+
+          const metadata = (user.user_metadata || {}) as Record<string, unknown>;
+          const metaUsername = (metadata as any).username || (metadata as any).user_name || (metadata as any).preferred_username || "";
+          const metaFullName = (metadata as any).full_name || (metadata as any).name || "";
+
+          const derivedName =
+            profileFullName ||
+            metaUsername ||
+            metaFullName ||
+            (email ? email.split("@")[0] : "") ||
+            (profilePhone || "");
+
+          setDisplayName(derivedName || "User");
+          setDisplaySub(email || profilePhone || "");
         }
       } catch {
         // ignore
