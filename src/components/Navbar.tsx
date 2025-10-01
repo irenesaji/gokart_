@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Menu, X, ChevronDown, Globe } from 'lucide-react'
 import { useState, useEffect } from 'react'
+import supabase from "@/lib/supabase"
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
