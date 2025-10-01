@@ -43,7 +43,13 @@ export default function Leaderboard({
       <div className="col-span-1 text-center">
         <span
           className={`inline-flex items-center justify-center w-8 h-8 rounded-full ${
-            racer.position <= 3 ? 'bg-yellow-500 text-black font-bold' : 'bg-gray-600'
+            racer.position === 1 
+              ? 'bg-yellow-500 text-black font-bold' 
+              : racer.position === 2 
+              ? 'bg-gray-400 text-black font-bold'
+              : racer.position === 3
+              ? 'bg-amber-700 text-white font-bold'
+              : 'bg-gray-600'
           }`}
         >
           {racer.position}
