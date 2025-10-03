@@ -27,16 +27,16 @@ export default function Partnerships() {
     return () => window.removeEventListener("resize", updateDimensions);
   }, []);
 
-
+  //We can manually change the size of each logo with the scale property (values range from 0 to 1):
   const sponsors = [
-    { id: 1, name: "Red Bull", logo: "/sponsors/redbull.png", url: "#" },
-    { id: 2, name: "Monster Energy", logo: "/sponsors/monster.png", url: "#" },
-    { id: 3, name: "Pirelli", logo: "/sponsors/pirelli.png", url: "#" },
-    { id: 4, name: "Castrol", logo: "/sponsors/castrol.png", url: "#" },
-    { id: 5, name: "GoPro", logo: "/sponsors/gopro.png", url: "#" },
-    { id: 6, name: "Sparco", logo: "/sponsors/sparco.png", url: "#" },
-    { id: 7, name: "Shell", logo: "/sponsors/shell.png", url: "#" },
-    { id: 8, name: "Bridgestone", logo: "/sponsors/bridgestone.png", url: "#" },
+    { id: 1, name: "Red Bull", logo: "/sponsors/redbull.png", url: "#", scale: 1.0 },
+    { id: 2, name: "Monster Energy", logo: "/sponsors/monster.png", url: "#", scale: 1.0 },
+    { id: 3, name: "Pirelli", logo: "/sponsors/pirelli.png", url: "#", scale: 0.9 },
+    { id: 4, name: "Castrol", logo: "/sponsors/castrol.png", url: "#", scale: 0.85 },
+    { id: 5, name: "GoPro", logo: "/sponsors/gopro.png", url: "#", scale: 1.0 },
+    { id: 6, name: "Sparco", logo: "/sponsors/sparco.png", url: "#", scale: 0.8 },
+    { id: 7, name: "Shell", logo: "/sponsors/shell.png", url: "#", scale: 0.7 },
+    { id: 8, name: "Bridgestone", logo: "/sponsors/bridgestone.png", url: "#", scale: 0.8 },
   ];
 
   return (
@@ -88,7 +88,13 @@ export default function Partnerships() {
                   transform: "translate(-50%, -50%)",
                 }}
               >
-                <div className="relative w-full h-full">
+                <div 
+                  className="relative"
+                  style={{
+                    width: `${circleSize * sponsor.scale}px`,
+                    height: `${circleSize * sponsor.scale}px`,
+                  }}
+                >
                   <Image
                     src={sponsor.logo}
                     alt={sponsor.name}
