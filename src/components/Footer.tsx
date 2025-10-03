@@ -33,7 +33,6 @@ export default function Footer() {
             <ul className="space-y-2">
               <li><Link href="/faq" className="hover:text-white">FAQs</Link></li>
               <li><Link href="/vgospace" className="hover:text-white">Community Forum</Link></li>
-              <li><Link href="/download-app" className="hover:text-white">Download Our App</Link></li>
               <li><Link href="/support" className="hover:text-white">Customer Support</Link></li>
             </ul>
           </div>

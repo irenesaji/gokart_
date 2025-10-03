@@ -200,25 +200,6 @@ export default function VGOSpace() {
                 ))}
               </div>
             </div>
-
-            {/* Community Stats */}
-            <div className="bg-gray-800/50 rounded-xl p-6 border border-gray-700/50">
-              <h3 className="text-lg font-semibold mb-4">Community Stats</h3>
-              <div className="space-y-3">
-                <div className="flex justify-between">
-                  <span className="text-gray-400">Total Members</span>
-                  <span className="text-white font-semibold">1,247</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-400">Posts This Week</span>
-                  <span className="text-white font-semibold">89</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-400">Online Now</span>
-                  <span className="text-green-400 font-semibold">156</span>
-                </div>
-              </div>
-            </div>
           </div>
 
           {/* Main Content */}
