@@ -44,9 +44,9 @@ export default function Navbar() {
           <Link href="/book" className="relative text-sm font-medium transition-all duration-300 hover:scale-105 hover:drop-shadow-[0_0_8px_rgba(239,68,68,0.6)] before:absolute before:bottom-0 before:left-0 before:w-0 before:h-0.5 before:bg-gradient-to-r before:from-red-400 before:to-neutral-50 before:transition-all before:duration-300 hover:before:w-full">
             Book Now
           </Link>
-          <Link href="/competition" className="relative text-sm font-medium transition-all duration-300 hover:scale-105 hover:drop-shadow-[0_0_8px_rgba(239,68,68,0.6)] before:absolute before:bottom-0 before:left-0 before:w-0 before:h-0.5 before:bg-gradient-to-r before:from-red-400 before:to-neutral-50 before:transition-all before:duration-300 hover:before:w-full">
+          {/* <Link href="/competition" className="relative text-sm font-medium transition-all duration-300 hover:scale-105 hover:drop-shadow-[0_0_8px_rgba(239,68,68,0.6)] before:absolute before:bottom-0 before:left-0 before:w-0 before:h-0.5 before:bg-gradient-to-r before:from-red-400 before:to-neutral-50 before:transition-all before:duration-300 hover:before:w-full">
             Competition
-          </Link>
+          </Link> */}
           <Link href="/vgospace" className="relative text-sm font-medium transition-all duration-300 hover:scale-105 hover:drop-shadow-[0_0_8px_rgba(239,68,68,0.6)] before:absolute before:bottom-0 before:left-0 before:w-0 before:h-0.5 before:bg-gradient-to-r before:from-red-400 before:to-neutral-50 before:transition-all before:duration-300 hover:before:w-full">
             VGO-Space
           </Link>
@@ -135,13 +135,13 @@ export default function Navbar() {
             >
               Book Now
             </Link>
-            <Link 
+            {/* <Link 
               href="/competition" 
               className="w-full max-w-xs text-center text-xl font-medium text-white hover:text-red-500 hover:bg-white/85 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_25px_4px_rgba(255,0,0,0.6)] transform py-4 px-10 shadow-[0_0_15px_2px_rgba(255,0,0,0.4)] border border-red-500 rounded-xl"
               onClick={() => setMobileMenuOpen(false)}
             >
               Competition
-            </Link>
+            </Link> */}
             <Link 
               href="/vgospace" 
               className="w-full max-w-xs text-center text-xl font-medium text-white hover:text-red-500 hover:bg-white/85 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_25px_4px_rgba(255,0,0,0.6)] transform py-4 px-10 shadow-[0_0_15px_2px_rgba(255,0,0,0.4)] border border-red-500 rounded-xl"
