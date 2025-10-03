@@ -12,7 +12,7 @@ export default function Footer() {
             <ul className="space-y-2">
               <li><Link href="/privacy" className="hover:text-white">Privacy Policy</Link></li>
               <li><Link href="/terms" className="hover:text-white">Terms & Conditions</Link></li>
-              <li><Link href="/refunds" className="hover:text-white">Refund Policy</Link></li>
+              <li><Link href="/refund" className="hover:text-white">Refund Policy</Link></li>
               <li><Link href="/copyright" className="hover:text-white">Copyright</Link></li>
             </ul>
           </div>
