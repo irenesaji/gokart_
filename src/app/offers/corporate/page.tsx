@@ -1,3 +1,5 @@
+"use client";
+
 const offersData = [
   {
     id: 1,
@@ -22,8 +24,8 @@ const offersData = [
 
 export default function Offers() {
   return (
-    <div className="min-h-screen bg-jetblack text-purewhite py-12 px-6 font-sans">
-      <h1 className="text-4xl md:text-5xl font-racing text-rubyred text-center mb-12">
+    <div className="min-h-screen bg-gray-900 text-white py-12 px-6 font-sans">
+      <h1 className="text-4xl md:text-5xl font-bold text-red-600 text-center mb-12">
         Current Offers
       </h1>
 
@@ -31,15 +33,15 @@ export default function Offers() {
         {offersData.map((offer) => (
           <div
             key={offer.id}
-            className="bg-jetblack border border-telegrey/30 rounded-2xl shadow-md p-6 flex flex-col items-start hover:border-rubyred hover:shadow-lg transition"
+            className="bg-gray-800 border border-gray-700 rounded-2xl shadow-md p-6 flex flex-col items-start hover:border-red-600 hover:shadow-lg transition"
           >
-            <h2 className="text-xl font-racing text-rubyred mb-3">
+            <h2 className="text-xl font-bold text-red-600 mb-3">
               {offer.title}
             </h2>
-            <p className="text-telegrey text-sm leading-relaxed mb-4">
+            <p className="text-gray-300 text-sm leading-relaxed mb-4">
               {offer.description}
             </p>
-            <span className="text-sm font-semibold font-sans text-purewhite bg-rubyred px-4 py-1 rounded-lg tracking-wide">
+            <span className="text-sm font-semibold bg-red-600 text-white px-4 py-1 rounded-lg tracking-wide">
               Code: {offer.code}
             </span>
           </div>
