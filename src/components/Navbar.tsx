@@ -134,25 +134,50 @@ export default function Navbar() {
               </Link>
             </div>
           ) : (
-            <Link href="/dashboard">
-              <Button className="text-xs sm:text-sm cursor-pointer flex items-center gap-2">
-                <svg 
-                  xmlns="http://www.w3.org/2000/svg" 
-                  width="18" 
-                  height="18" 
-                  viewBox="0 0 24 24" 
-                  fill="none" 
-                  stroke="currentColor" 
-                  strokeWidth="2" 
-                  strokeLinecap="round" 
-                  strokeLinejoin="round"
-                >
-                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-                  <circle cx="12" cy="7" r="4" />
-                </svg>
-                Profile
-              </Button>
-            </Link>
+            <div className="flex space-x-2 ml-4">
+              <Link href="/shop">
+                <Button className="text-xs sm:text-sm cursor-pointer flex items-center gap-2">
+                  <div className="flex flex-col items-center gap-0.5">
+                    <svg 
+                      xmlns="http://www.w3.org/2000/svg" 
+                      width="18" 
+                      height="18" 
+                      viewBox="0 0 24 24" 
+                      fill="none" 
+                      stroke="currentColor" 
+                      strokeWidth="2" 
+                      strokeLinecap="round" 
+                      strokeLinejoin="round"
+                    >
+                      <circle cx="9" cy="21" r="1" />
+                      <circle cx="20" cy="21" r="1" />
+                      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                    </svg>
+                    <span className="text-xs font-semibold">0</span>
+                  </div>
+                  Cart
+                </Button>
+              </Link>
+              <Link href="/dashboard">
+                <Button className="text-xs sm:text-sm cursor-pointer flex items-center gap-2">
+                  <svg 
+                    xmlns="http://www.w3.org/2000/svg" 
+                    width="18" 
+                    height="18" 
+                    viewBox="0 0 24 24" 
+                    fill="none" 
+                    stroke="currentColor" 
+                    strokeWidth="2" 
+                    strokeLinecap="round" 
+                    strokeLinejoin="round"
+                  >
+                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                  Profile
+                </Button>
+              </Link>
+            </div>
           )}
         </div>
 
@@ -281,14 +306,56 @@ export default function Navbar() {
                 </Link>
               </div>
             ) : (
-              <Link href="/dashboard">
-                <Button 
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="w-full py-3 px-6"
-                >
-                  Profile
-                </Button>
-              </Link>
+              <div className="flex flex-col space-y-4 mt-4 w-full max-w-xs px-4">
+                <Link href="/dashboard">
+                  <Button 
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="w-full py-3 px-6 flex items-center justify-center gap-2"
+                  >
+                    <svg 
+                      xmlns="http://www.w3.org/2000/svg" 
+                      width="18" 
+                      height="18" 
+                      viewBox="0 0 24 24" 
+                      fill="none" 
+                      stroke="currentColor" 
+                      strokeWidth="2" 
+                      strokeLinecap="round" 
+                      strokeLinejoin="round"
+                    >
+                      <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                      <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    Profile
+                  </Button>
+                </Link>
+                <Link href="/shop">
+                  <Button 
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="w-full py-3 px-6 flex items-center justify-center gap-2"
+                  >
+                    <div className="flex flex-col items-center gap-1">
+                      <svg 
+                        xmlns="http://www.w3.org/2000/svg" 
+                        width="20" 
+                        height="20" 
+                        viewBox="0 0 24 24" 
+                        fill="none" 
+                        stroke="currentColor" 
+                        strokeWidth="2" 
+                        strokeLinecap="round" 
+                        strokeLinejoin="round"
+                      >
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                      </svg>
+                      <span className="text-xs font-semibold">0</span> {/*Hardcoded cart number */}
+                    </div>
+                    Cart
+                  </Button>
+                </Link>
+              </div>
             )}
           </div>
           <div className="absolute bottom-16 flex items-center space-x-4 text-white opacity-50 text-sm">
