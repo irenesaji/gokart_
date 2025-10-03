@@ -130,19 +130,19 @@ export default function AccountPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-red-900 p-6">
+    <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-red-900 p-4 sm:p-6 lg:p-8">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
-        <div className="mb-8 flex items-center justify-between">
+        <div className="mb-6 sm:mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-gradient-to-br from-red-500 to-red-700 rounded-xl flex items-center justify-center">
-              <FiUser className="text-white text-2xl" />
+            <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-red-500 to-red-700 rounded-xl flex items-center justify-center flex-shrink-0">
+              <FiUser className="text-white text-xl sm:text-2xl" />
             </div>
             <div>
-              <h1 className="text-4xl font-bold bg-gradient-to-r from-red-400 to-white bg-clip-text text-transparent">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold bg-gradient-to-r from-red-400 to-white bg-clip-text text-transparent">
                 Account Details
               </h1>
-              <p className="text-gray-400 mt-1">
+              <p className="text-gray-400 mt-1 text-sm sm:text-base">
                 Manage your personal information
               </p>
             </div>
@@ -151,59 +151,60 @@ export default function AccountPage() {
           {!editing ? (
             <button
               onClick={handleEdit}
-              className="bg-gradient-to-r from-red-500 to-red-700 text-white px-6 py-3 rounded-lg font-medium hover:shadow-lg hover:shadow-red-500/25 transition-all duration-300 transform hover:scale-105 flex items-center gap-2"
+              className="w-full sm:w-auto bg-gradient-to-r from-red-500 to-red-700 text-white px-4 sm:px-6 py-2.5 sm:py-3 rounded-lg font-medium hover:shadow-lg hover:shadow-red-500/25 transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-2 text-sm sm:text-base"
             >
               <FiEdit3 />
               Edit Profile
             </button>
           ) : (
-            <div className="flex gap-3">
+            <div className="flex gap-2 sm:gap-3 w-full sm:w-auto">
               <button
                 onClick={handleCancel}
-                className="bg-gray-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-gray-700 transition-all duration-300 flex items-center gap-2"
+                className="flex-1 sm:flex-none bg-gray-600 text-white px-4 sm:px-6 py-2.5 sm:py-3 rounded-lg font-medium hover:bg-gray-700 transition-all duration-300 flex items-center justify-center gap-2 text-sm sm:text-base"
               >
                 <FiX />
-                Cancel
+                <span className="hidden xs:inline">Cancel</span>
               </button>
               <button
                 onClick={handleSave}
                 disabled={saving}
-                className="bg-gradient-to-r from-green-500 to-green-700 text-white px-6 py-3 rounded-lg font-medium hover:shadow-lg hover:shadow-green-500/25 transition-all duration-300 transform hover:scale-105 flex items-center gap-2 disabled:opacity-50"
+                className="flex-1 sm:flex-none bg-gradient-to-r from-green-500 to-green-700 text-white px-4 sm:px-6 py-2.5 sm:py-3 rounded-lg font-medium hover:shadow-lg hover:shadow-green-500/25 transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-2 disabled:opacity-50 text-sm sm:text-base"
               >
                 <FiSave />
-                {saving ? "Saving..." : "Save Changes"}
+                {saving ? "Saving..." : <span className="hidden xs:inline">Save Changes</span>}
+                {saving ? "" : <span className="xs:hidden">Save</span>}
               </button>
             </div>
           )}
         </div>
 
         {/* Profile Card */}
-        <div className="bg-black/50 backdrop-blur-sm border border-red-500/20 rounded-xl p-6 mb-6">
-          <div className="flex items-center gap-6">
-            <div className="relative">
-              <div className="w-24 h-24 bg-gradient-to-br from-red-500 to-red-700 rounded-full flex items-center justify-center">
+        <div className="bg-black/50 backdrop-blur-sm border border-red-500/20 rounded-xl p-4 sm:p-6 mb-4 sm:mb-6">
+          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6">
+            <div className="relative flex-shrink-0">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 bg-gradient-to-br from-red-500 to-red-700 rounded-full flex items-center justify-center">
                 {profile?.avatar_url ? (
                   <img
                     src={profile.avatar_url}
                     alt="Avatar"
-                    className="w-24 h-24 rounded-full object-cover"
+                    className="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover"
                   />
                 ) : (
-                  <FiUser className="text-white text-3xl" />
+                  <FiUser className="text-white text-2xl sm:text-3xl" />
                 )}
               </div>
               {editing && (
-                <button className="absolute bottom-0 right-0 bg-red-500 text-white p-2 rounded-full hover:bg-red-600 transition-colors">
-                  <FiCamera size={16} />
+                <button className="absolute bottom-0 right-0 bg-red-500 text-white p-1.5 sm:p-2 rounded-full hover:bg-red-600 transition-colors">
+                  <FiCamera size={14} className="sm:w-4 sm:h-4" />
                 </button>
               )}
             </div>
-            <div>
-              <h2 className="text-2xl font-bold text-white">
+            <div className="text-center sm:text-left">
+              <h2 className="text-xl sm:text-2xl font-bold text-white">
                 {profile?.full_name || "User"}
               </h2>
-              <p className="text-gray-400">{profile?.email}</p>
-              <p className="text-gray-500 text-sm mt-1">
+              <p className="text-gray-400 text-sm sm:text-base break-all">{profile?.email}</p>
+              <p className="text-gray-500 text-xs sm:text-sm mt-1">
                 Member since{" "}
                 {profile?.created_at
                   ? new Date(profile.created_at).toLocaleDateString()
@@ -214,13 +215,13 @@ export default function AccountPage() {
         </div>
 
         {/* Personal Information */}
-        <div className="bg-black/50 backdrop-blur-sm border border-red-500/20 rounded-xl p-6 mb-6">
-          <h3 className="text-xl font-bold text-white mb-6">
+        <div className="bg-black/50 backdrop-blur-sm border border-red-500/20 rounded-xl p-4 sm:p-6 mb-4 sm:mb-6">
+          <h3 className="text-lg sm:text-xl font-bold text-white mb-4 sm:mb-6">
             Personal Information
           </h3>
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
             {/* Full Name */}
-            <div>
+            <div className="sm:col-span-2 md:col-span-1">
               <label className="block text-gray-300 text-sm font-medium mb-2">
                 Full Name
               </label>
@@ -231,19 +232,17 @@ export default function AccountPage() {
                   onChange={(e) =>
                     handleInputChange("full_name", e.target.value)
                   }
-                  className="w-full bg-black/50 border border-red-500/20 text-white rounded-lg px-4 py-3 focus:outline-none focus:border-red-500/50 focus:ring-2 focus:ring-red-500/20"
+                  className="w-full bg-black/50 border border-red-500/20 text-white rounded-lg px-3 sm:px-4 py-2.5 sm:py-3 focus:outline-none focus:border-red-500/50 focus:ring-2 focus:ring-red-500/20 text-sm sm:text-base"
                 />
               ) : (
-                <p className="text-white bg-gray-800/50 rounded-lg px-4 py-3">
+                <p className="text-white bg-gray-800/50 rounded-lg px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base break-words">
                   {profile?.full_name || "Not provided"}
                 </p>
               )}
             </div>
 
-           
-
             {/* Phone */}
-            <div>
+            <div className="sm:col-span-2 md:col-span-1">
               <label className="block text-gray-300 text-sm font-medium mb-2">
                 Phone Number
               </label>
@@ -252,17 +251,17 @@ export default function AccountPage() {
                   type="tel"
                   value={editForm.phone || ""}
                   onChange={(e) => handleInputChange("phone", e.target.value)}
-                  className="w-full bg-black/50 border border-red-500/20 text-white rounded-lg px-4 py-3 focus:outline-none focus:border-red-500/50 focus:ring-2 focus:ring-red-500/20"
+                  className="w-full bg-black/50 border border-red-500/20 text-white rounded-lg px-3 sm:px-4 py-2.5 sm:py-3 focus:outline-none focus:border-red-500/50 focus:ring-2 focus:ring-red-500/20 text-sm sm:text-base"
                 />
               ) : (
-                <p className="text-white bg-gray-800/50 rounded-lg px-4 py-3">
+                <p className="text-white bg-gray-800/50 rounded-lg px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base">
                   {profile?.phone || "Not provided"}
                 </p>
               )}
             </div>
 
             {/* City */}
-            <div>
+            <div className="sm:col-span-2 md:col-span-1">
               <label className="block text-gray-300 text-sm font-medium mb-2">
                 City
               </label>
@@ -271,17 +270,17 @@ export default function AccountPage() {
                   type="text"
                   value={editForm.city || ""}
                   onChange={(e) => handleInputChange("city", e.target.value)}
-                  className="w-full bg-black/50 border border-red-500/20 text-white rounded-lg px-4 py-3 focus:outline-none focus:border-red-500/50 focus:ring-2 focus:ring-red-500/20"
+                  className="w-full bg-black/50 border border-red-500/20 text-white rounded-lg px-3 sm:px-4 py-2.5 sm:py-3 focus:outline-none focus:border-red-500/50 focus:ring-2 focus:ring-red-500/20 text-sm sm:text-base"
                 />
               ) : (
-                <p className="text-white bg-gray-800/50 rounded-lg px-4 py-3">
+                <p className="text-white bg-gray-800/50 rounded-lg px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base">
                   {profile?.city || "Not provided"}
                 </p>
               )}
             </div>
 
             {/* Age */}
-            <div>
+            <div className="sm:col-span-2 md:col-span-1">
               <label className="block text-gray-300 text-sm font-medium mb-2">
                 Age
               </label>
@@ -292,17 +291,17 @@ export default function AccountPage() {
                   onChange={(e) =>
                     handleInputChange("age", Number(e.target.value))
                   }
-                  className="w-full bg-black/50 border border-red-500/20 text-white rounded-lg px-4 py-3 focus:outline-none focus:border-red-500/50 focus:ring-2 focus:ring-red-500/20"
+                  className="w-full bg-black/50 border border-red-500/20 text-white rounded-lg px-3 sm:px-4 py-2.5 sm:py-3 focus:outline-none focus:border-red-500/50 focus:ring-2 focus:ring-red-500/20 text-sm sm:text-base"
                 />
               ) : (
-                <p className="text-white bg-gray-800/50 rounded-lg px-4 py-3">
+                <p className="text-white bg-gray-800/50 rounded-lg px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base">
                   {profile?.age || "Not provided"}
                 </p>
               )}
             </div>
 
             {/* Gender */}
-            <div>
+            <div className="sm:col-span-2 md:col-span-1">
               <label className="block text-gray-300 text-sm font-medium mb-2">
                 Gender
               </label>
@@ -310,7 +309,7 @@ export default function AccountPage() {
                 <select
                   value={editForm.gender || ""}
                   onChange={(e) => handleInputChange("gender", e.target.value)}
-                  className="w-full bg-black/50 border border-red-500/20 text-white rounded-lg px-4 py-3 focus:outline-none focus:border-red-500/50 focus:ring-2 focus:ring-red-500/20"
+                  className="w-full bg-black/50 border border-red-500/20 text-white rounded-lg px-3 sm:px-4 py-2.5 sm:py-3 focus:outline-none focus:border-red-500/50 focus:ring-2 focus:ring-red-500/20 text-sm sm:text-base"
                 >
                   <option value="">Select Gender</option>
                   <option value="Male">Male</option>
@@ -318,14 +317,14 @@ export default function AccountPage() {
                   <option value="Other">Other</option>
                 </select>
               ) : (
-                <p className="text-white bg-gray-800/50 rounded-lg px-4 py-3">
+                <p className="text-white bg-gray-800/50 rounded-lg px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base">
                   {profile?.gender || "Not provided"}
                 </p>
               )}
             </div>
 
             {/* Category */}
-            <div>
+            <div className="sm:col-span-2 md:col-span-1">
               <label className="block text-gray-300 text-sm font-medium mb-2">
                 Category
               </label>
@@ -335,7 +334,7 @@ export default function AccountPage() {
                   onChange={(e) =>
                     handleInputChange("category", e.target.value)
                   }
-                  className="w-full bg-black/50 border border-red-500/20 text-white rounded-lg px-4 py-3 focus:outline-none focus:border-red-500/50 focus:ring-2 focus:ring-red-500/20"
+                  className="w-full bg-black/50 border border-red-500/20 text-white rounded-lg px-3 sm:px-4 py-2.5 sm:py-3 focus:outline-none focus:border-red-500/50 focus:ring-2 focus:ring-red-500/20 text-sm sm:text-base"
                 >
                   <option value="">Select Category</option>
                   <option value="Student">Student</option>
@@ -344,7 +343,7 @@ export default function AccountPage() {
                   <option value="Other">Other</option>
                 </select>
               ) : (
-                <p className="text-white bg-gray-800/50 rounded-lg px-4 py-3">
+                <p className="text-white bg-gray-800/50 rounded-lg px-3 sm:px-4 py-2.5 sm:py-3 text-sm sm:text-base">
                   {profile?.category || "Not provided"}
                 </p>
               )}
@@ -355,7 +354,6 @@ export default function AccountPage() {
     </div>
   );
 }
-
 
 
 // "use client";
