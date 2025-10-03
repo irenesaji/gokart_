@@ -119,27 +119,21 @@ export default function Navbar() {
             )}
           </div>
 
-          {/* ✅ Auth Buttons */}
-          <div className="flex space-x-2 ml-4">
-            {!user ? (
-              <>
-                <Link href="/login">
-                  <Button className="text-xs sm:text-sm cursor-pointer">
-                    Login
-                  </Button>
-                </Link>
-                <Link href="/register">
-                  <Button className="text-xs sm:text-sm cursor-pointer">
-                    Register
-                  </Button>
-                </Link>
-              </>
-            ) : (
-              <Button onClick={handleLogout} className="text-xs sm:text-sm cursor-pointer">
-                Logout
-              </Button>
-            )}
-          </div>
+          {/* ✅ Auth Buttons (only show when logged out) */}
+          {!user && (
+            <div className="flex space-x-2 ml-4">
+              <Link href="/login">
+                <Button className="text-xs sm:text-sm cursor-pointer">
+                  Login
+                </Button>
+              </Link>
+              <Link href="/register">
+                <Button className="text-xs sm:text-sm cursor-pointer">
+                  Register
+                </Button>
+              </Link>
+            </div>
+          )}
         </div>
 
         {/* Mobile Menu Button */}
@@ -246,24 +240,27 @@ export default function Navbar() {
               </div>
             </div>
 
-            <div className="flex flex-col space-y-4 mt-4 w-full max-w-xs px-4">
-              <Link href="/login">
-                <Button 
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="w-full py-3 px-6"
-                >
-                  Login
-                </Button>
-              </Link>
-              <Link href="/register">
-                <Button 
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="w-full py-3 px-6"
-                >
-                  Register
-                </Button>
-              </Link>
-            </div>
+            {/* ✅ Auth Buttons - Mobile */}
+            {!user && (
+              <div className="flex flex-col space-y-4 mt-4 w-full max-w-xs px-4">
+                <Link href="/login">
+                  <Button 
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="w-full py-3 px-6"
+                  >
+                    Login
+                  </Button>
+                </Link>
+                <Link href="/register">
+                  <Button 
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="w-full py-3 px-6"
+                  >
+                    Register
+                  </Button>
+                </Link>
+              </div>
+            )}
           </div>
           <div className="absolute bottom-16 flex items-center space-x-4 text-white opacity-50 text-sm">
             <span>+91 7022254378</span>
