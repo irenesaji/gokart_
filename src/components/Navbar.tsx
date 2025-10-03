@@ -261,7 +261,7 @@ export default function Navbar() {
             </div>
 
             {/* ✅ Auth Buttons - Mobile */}
-            {!user && (
+            {!user ? (
               <div className="flex flex-col space-y-4 mt-4 w-full max-w-xs px-4">
                 <Link href="/login">
                   <Button 
@@ -280,6 +280,15 @@ export default function Navbar() {
                   </Button>
                 </Link>
               </div>
+            ) : (
+              <Link href="/dashboard">
+                <Button 
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full py-3 px-6"
+                >
+                  Profile
+                </Button>
+              </Link>
             )}
           </div>
           <div className="absolute bottom-16 flex items-center space-x-4 text-white opacity-50 text-sm">
