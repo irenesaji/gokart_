@@ -5,11 +5,36 @@ import { Button } from '@/components/ui/button'
 import { Menu, X, ChevronDown, Globe } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import supabase from "@/lib/supabase"
+import type { User } from '@supabase/supabase-js'
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [languageMenuOpen, setLanguageMenuOpen] = useState(false)
   const [currentLanguage, setCurrentLanguage] = useState('EN')
+  const [user, setUser] = useState<User | null>(null)
+
+   useEffect(() => {
+    const getUser = async () => {
+      const { data: { user } } = await supabase.auth.getUser()
+      setUser(user)
+    }
+    getUser()
+
+    // ✅ Listen for login/logout changes
+    const { data: authListener } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null)
+    })
+
+    return () => {
+      authListener.subscription.unsubscribe()
+    }
+  }, [])
+
+  // ✅ Logout
+  const handleLogout = async () => {
+    await supabase.auth.signOut()
+    setUser(null)
+  }
 
   useEffect(() => {
     document.body.style.overflow = mobileMenuOpen ? 'hidden' : 'auto';
@@ -94,17 +119,26 @@ export default function Navbar() {
             )}
           </div>
 
+          {/* ✅ Auth Buttons */}
           <div className="flex space-x-2 ml-4">
-            <Link href="/login">
-              <Button className="text-xs sm:text-sm cursor-pointer">
-                Login
+            {!user ? (
+              <>
+                <Link href="/login">
+                  <Button className="text-xs sm:text-sm cursor-pointer">
+                    Login
+                  </Button>
+                </Link>
+                <Link href="/register">
+                  <Button className="text-xs sm:text-sm cursor-pointer">
+                    Register
+                  </Button>
+                </Link>
+              </>
+            ) : (
+              <Button onClick={handleLogout} className="text-xs sm:text-sm cursor-pointer">
+                Logout
               </Button>
-            </Link>
-            <Link href="/register">
-              <Button className="text-xs sm:text-sm cursor-pointer">
-                Register
-              </Button>
-            </Link>
+            )}
           </div>
         </div>
 
