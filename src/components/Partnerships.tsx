@@ -33,10 +33,10 @@ export default function Partnerships() {
     { id: 2, name: "Monster Energy", logo: "/sponsors/monster.png", url: "#", scale: 1.0 },
     { id: 3, name: "Pirelli", logo: "/sponsors/pirelli.png", url: "#", scale: 0.9 },
     { id: 4, name: "Castrol", logo: "/sponsors/castrol.png", url: "#", scale: 0.85 },
-    { id: 5, name: "GoPro", logo: "/sponsors/gopro.png", url: "#", scale: 1.0 },
-    { id: 6, name: "Sparco", logo: "/sponsors/sparco.png", url: "#", scale: 0.8 },
-    { id: 7, name: "Shell", logo: "/sponsors/shell.png", url: "#", scale: 0.7 },
-    { id: 8, name: "Bridgestone", logo: "/sponsors/bridgestone.png", url: "#", scale: 0.8 },
+    // { id: 5, name: "GoPro", logo: "/sponsors/gopro.png", url: "#", scale: 1.0 },
+    // { id: 6, name: "Sparco", logo: "/sponsors/sparco.png", url: "#", scale: 0.8 },
+    // { id: 7, name: "Shell", logo: "/sponsors/shell.png", url: "#", scale: 0.7 },
+    // { id: 8, name: "Bridgestone", logo: "/sponsors/bridgestone.png", url: "#", scale: 0.8 },
   ];
 
   return (
