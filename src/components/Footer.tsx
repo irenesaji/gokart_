@@ -26,7 +26,7 @@ export default function Footer() {
     <footer className="w-full bg-[#000000] text-[#FFFFFF] selection:bg-[#B32428]">
       <div className="py-10">
         {/* Top Footer Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-8 max-w-6xl mx-auto px-4">
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 gap-8 max-w-6xl mx-auto px-4">
           {/* Policies */}
           <div className="space-y-3">
             <h3 className="text-white font-bold text-lg">Policies</h3>
@@ -55,7 +55,7 @@ export default function Footer() {
           </div>
 
           {/* Offers */}
-          <div className="space-y-3">
+          {/* <div className="space-y-3">
             <h3 className="text-white font-bold text-lg">Special Offers</h3>
             <ul className="space-y-2">
               <li>
@@ -74,7 +74,7 @@ export default function Footer() {
                 </Link>
               </li>
             </ul>
-          </div>
+          </div> */}
 
           {/* Resources */}
           <div className="space-y-3">
@@ -85,11 +85,11 @@ export default function Footer() {
                   FAQs
                 </Link>
               </li>
-              <li>
+              {/* <li>
                 <Link href="/vgospace" className={linkClasses}>
                   Community Forum
                 </Link>
-              </li>
+              </li> */}
               <li>
                 <Link href="/support" className={linkClasses}>
                   Customer Support

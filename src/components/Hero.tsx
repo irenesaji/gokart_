@@ -20,11 +20,11 @@ export default function Hero() {
         <p className="mt-4 sm:mt-6 md:mt-8 text-primary mx-auto text-sm sm:text-base md:text-lg lg:text-xl max-w-md sm:max-w-xl md:max-w-2xl">
             Book your next go-karting adventure now and feel the adrenaline rush like never before!
         </p>
-        <div className="flex gap-4 justify-center mt-4 sm:mt-6 md:mt-8">
+        {/* <div className="flex gap-4 justify-center mt-4 sm:mt-6 md:mt-8">
             <Button className="p-7">
                 <Link href="/book">Book Now</Link>
             </Button>
-        </div>
+        </div> */}
         </div>
     </section>
   );

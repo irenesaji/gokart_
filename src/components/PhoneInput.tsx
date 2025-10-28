@@ -3,13 +3,7 @@ import { useState } from "react";
 
 const countryCodes = [
   { code: "+91", country: "India", flag: "🇮🇳" },
-  { code: "+1", country: "United States", flag: "🇺🇸" },
   { code: "+44", country: "United Kingdom", flag: "🇬🇧" },
-  { code: "+61", country: "Australia", flag: "🇦🇺" },
-  { code: "+81", country: "Japan", flag: "🇯🇵" },
-  { code: "+49", country: "Germany", flag: "🇩🇪" },
-  { code: "+33", country: "France", flag: "🇫🇷" },
-  { code: "+971", country: "UAE", flag: "🇦🇪" },
 ];
 
 interface PhoneInputProps {
