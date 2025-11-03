@@ -13,7 +13,6 @@ export default function PricingSection() {
           title="10 Laps"
           price="₹700"
           description="Perfect for beginners"
-          href="/book"
         />
 
         {/* Popular Package */}
@@ -22,7 +21,6 @@ export default function PricingSection() {
           price="₹1200"
           description="Great for regular racers"
           savings="Save ₹200"
-          href="/book"
           badge="POPULAR"
         />
 
@@ -32,7 +30,6 @@ export default function PricingSection() {
           price="₹1600"
           description="For the ultimate experience"
           savings="Save ₹500"
-          href="/book"
         />
 
         {/* Group Package */}
@@ -41,7 +38,6 @@ export default function PricingSection() {
           price="₹500"
           priceSuffix="/person"
           description="4+ people, 10 laps each"
-          href="/book"
         />
       </div>
 
@@ -56,7 +52,6 @@ type PricingCardProps = {
   title: string
   price: string
   description: string
-  href: string
   savings?: string
   badge?: string
   priceSuffix?: string
@@ -68,43 +63,41 @@ function PricingCard({
   priceSuffix,
   description,
   savings,
-  href,
   badge,
 }: PricingCardProps) {
   return (
-    <Link
-      href={href}
-      className="min-h-[260px] border border-gray-900 rounded-xl overflow-hidden hover:shadow-[0_0_15px_2px_rgba(255,0,0,0.4)] hover:border-red-500 
-      transition-all duration-300 flex flex-col cursor-pointer h-full relative hover:scale-100 sm:hover:scale-105
+    <div
+      className="min-h-[260px] border border-red-500/30 rounded-xl overflow-hidden shadow-xl
+      transition-all duration-300 flex flex-col h-full relative
       w-full max-w-sm mx-auto"
     >
       {badge && (
-        <div className="absolute top-0 right-0 text-xs font-bold px-2 py-1 rounded-bl text-blue-50 border-l border-b">
+        <div className="absolute top-0 right-0 text-xs font-bold px-2 py-1 rounded-bl text-blue-50 border-l border-b border-red-500/50 bg-gradient-to-br from-black to-red-500/60">
           {badge}
         </div>
       )}
 
-      <div className="border-b border-red-500 bg-gradient-to-bl from-red-500 to-60% p-4 text-center">
-        <h3 className="text-primary font-bold text-xl">{title}</h3>
+      <div className="border-b border-red-500 bg-gradient-to-b from-black to-red-500/60 backdrop-blur p-4 text-center">
+        <h3 className="text-white font-bold text-xl">{title}</h3>
       </div>
 
-      <div className="p-6 flex flex-col flex-1 bg-gradient-to-tr from-red-500 to-60%">
+      <div className="p-6 flex flex-col flex-1 bg-gradient-to-t from-black to-red-500/50 backdrop-blur">
         <div className="flex flex-col justify-between flex-1 text-center">
           <div className="space-y-2">
-            <p className="text-4xl font-bold">
+            <p className="text-4xl font-bold text-white">
               {price}
               {priceSuffix && <span className="text-lg">{priceSuffix}</span>}
             </p>
-            {savings && <p className="text-sm text-green-600">{savings}</p>}
+            {savings && <p className="text-sm text-green-400 font-semibold">{savings}</p>}
           </div>
 
           {/* Spacer to align descriptions */}
           <div className="flex-1" />
 
-          <p className="text-primary mb-2">{description}</p>
+          <p className="text-gray-200 mb-2">{description}</p>
         </div>
       </div>
-    </Link>
+    </div>
   )
 }
 

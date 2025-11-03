@@ -36,8 +36,8 @@ export default function Leaderboard({
   const renderRacerRow = (racer: Racer) => (
     <div
       key={racer.position}
-      className={`grid grid-cols-12 gap-4 p-4 items-center hover:bg-gray-700/50 transition-colors ${
-        racer.isYou ? 'bg-primary/20' : ''
+      className={`grid grid-cols-12 gap-4 p-4 items-center hover:bg-red-500/10 transition-colors ${
+        racer.isYou ? 'bg-red-500/20 border-l-4 border-red-500' : ''
       }`}
     >
       <div className="col-span-1 text-center">
@@ -49,7 +49,7 @@ export default function Leaderboard({
               ? 'bg-gray-400 text-black font-bold'
               : racer.position === 3
               ? 'bg-amber-700 text-white font-bold'
-              : 'bg-gray-600'
+              : 'bg-gray-700 text-gray-300'
           }`}
         >
           {racer.position}
@@ -63,49 +63,51 @@ export default function Leaderboard({
             alt={racer.name}
             fill
             sizes="40px"
-            className="rounded-full object-cover border-2 border-gray-600"
+            className="rounded-full object-cover border-2 border-red-500/50"
           />
         </div>
         <div>
           <p className="font-medium text-white">{racer.name}</p>
           {racer.isYou && (
-            <span className="text-xs bg-primary px-2 py-0.5 rounded-full">You</span>
+            <span className="text-xs bg-red-600 text-white px-2 py-0.5 rounded-full font-semibold">You</span>
           )}
         </div>
       </div>
 
-      <div className="col-span-3 text-center text-white font-mono text-lg">
+      <div className="col-span-3 text-center text-white font-mono text-lg font-semibold">
         {racer.score}
       </div>
     </div>
   )
 
   return (
-    <section className="py-12 px-6">
+    <section className="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <div className="max-w-4xl mx-auto">
-        <h2 className="text-4xl font-extrabold text-center mb-10 text-white">{title}</h2>
+        <h2 className="text-4xl font-extrabold text-center mb-10 bg-gradient-to-r from-red-500 to-red-700 bg-clip-text text-transparent">
+          {title}
+        </h2>
 
         <div
-          className={`bg-gray-800 backdrop-blur-sm rounded-xl overflow-hidden shadow-[0_0_15px_2px_rgba(255,0,0,0.4)] border border-red-500`}
+          className="bg-gradient-to-br from-black to-red-500/40 backdrop-blur rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl hover:shadow-red-500/20 transition-all duration-300 border border-red-500/30"
         >
           {/* Header */}
-          <div className="grid grid-cols-12 gap-4 p-4 bg-gradient-to-r from-red-500 to-rose-950 text-white font-bold">
+          <div className="grid grid-cols-12 gap-4 p-4 bg-gradient-to-r from-black to-red-500/40 backdrop-blur text-white font-bold border-b border-red-500/30">
             <div className="col-span-1 text-center">#</div>
             <div className="col-span-8">Driver</div>
             <div className="col-span-3 text-center">Score</div>
           </div>
 
           {/* Top 5 */}
-          <div className="divide-y divide-gray-700">
+          <div className="divide-y divide-red-500/20">
             {racers.map(renderRacerRow)}
           </div>
 
           {/* View All Button */}
           {showViewAll && (
-            <div className="p-0 text-center">
+            <div className="p-0 text-center border-t border-red-500/30">
               <button
                 onClick={() => setModalOpen(true)}
-                className="border-red-500 bg-gradient-to-bl from-red-500 to-rose-950 text-primary w-full h-12 rounded-none hover:text-primary hover:scale-110 cursor-pointer hover:from-50%"
+                className="bg-gradient-to-r from-red-800 to-red-900 hover:from-red-700 hover:to-red-800 text-white w-full py-4 rounded-none font-semibold transition-all duration-300 shadow-lg shadow-red-500/20 hover:shadow-red-500/40"
               >
                 View Full Leaderboard
               </button>
@@ -116,7 +118,7 @@ export default function Leaderboard({
 
       {/* Full Leaderboard Modal */}
       <Modal open={modalOpen} onClose={() => setModalOpen(false)} title="Full Leaderboard">
-        <div className="divide-y divide-gray-700">
+        <div className="divide-y divide-red-500/20">
           {fullRacers.map(renderRacerRow)}
         </div>
       </Modal>

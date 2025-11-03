@@ -7,7 +7,7 @@ export default function CarAndTrackDetails() {
     <section className="px-4 py-12 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {/* Box 1: Go-Kart Details */}
-        <div className="bg-red-900 rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-all duration-300 group">
+        <div className="bg-gradient-to-br from-black to-red-500/60 backdrop-blur rounded-2xl p-6 shadow-xl hover:shadow-2xl hover:shadow-red-500/20 transition-all duration-300 group border border-red-500/30">
           <div className="flex items-center gap-3 mb-6">
             <div className="bg-gray-800 p-3 rounded-lg">
               <LightningBoltIcon className="h-6 w-6 text-white" />
@@ -35,7 +35,7 @@ export default function CarAndTrackDetails() {
         </div>
 
         {/* Box 2: Fastest Racer of the Day */}
-        <div className="bg-red-900 rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-all duration-300 group">
+        <div className="bg-gradient-to-br from-black to-red-500/60 backdrop-blur rounded-2xl p-6 shadow-xl hover:shadow-2xl hover:shadow-red-500/20 transition-all duration-300 group border border-red-500/30">
           <div className="flex items-center gap-3 mb-6">
             <div className="bg-amber-600 p-3 rounded-lg">
               <TrophyIcon className="h-6 w-6 text-white" />
@@ -60,7 +60,7 @@ export default function CarAndTrackDetails() {
         </div>
 
         {/* Box 3: Track Details */}
-        <div className="bg-red-800 rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-all duration-300 group">
+        <div className="bg-gradient-to-br from-black to-red-500/60 backdrop-blur rounded-2xl p-6 shadow-xl hover:shadow-2xl hover:shadow-red-500/20 transition-all duration-300 group border border-red-500/30">
           <div className="flex items-center gap-3 mb-6">
             <div className="bg-gray-800 p-3 rounded-lg">
               <LoopIcon className="h-6 w-6 text-white" />
@@ -88,7 +88,7 @@ export default function CarAndTrackDetails() {
         </div>
 
         {/* Box 4: Map of Circuit */}
-        <div className="bg-red-900 rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 group">
+        <div className="bg-gradient-to-br from-black to-red-500/60 backdrop-blur rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl hover:shadow-red-500/20 transition-all duration-300 group border border-red-500/30">
           <div className="p-6">
             <div className="flex items-center gap-3 mb-4">
               <div className="bg-gray-800 p-3 rounded-lg">
@@ -109,7 +109,7 @@ export default function CarAndTrackDetails() {
         </div>
 
         {/* Box 5: Fastest Racer of the Venue */}
-        <div className="bg-red-900 rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-all duration-300 group">
+        <div className="bg-gradient-to-br from-black to-red-500/60 backdrop-blur rounded-2xl p-6 shadow-xl hover:shadow-2xl hover:shadow-red-500/20 transition-all duration-300 group border border-red-500/30">
           <div className="flex items-center gap-3 mb-6">
             <div className="bg-amber-600 p-3 rounded-lg">
               <TrophyIcon className="h-6 w-6 text-white" />
@@ -134,7 +134,7 @@ export default function CarAndTrackDetails() {
         </div>
 
         {/* Box 6: Operating Hours */}
-        <div className="bg-red-900 rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-all duration-300 group">
+        <div className="bg-gradient-to-br from-black to-red-500/60 backdrop-blur rounded-2xl p-6 shadow-xl hover:shadow-2xl hover:shadow-red-500/20 transition-all duration-300 group border border-red-500/30">
           <div className="flex items-center gap-3 mb-6">
             <div className="bg-gray-800 p-3 rounded-lg">
               <TimerIcon className="h-6 w-6 text-white" />

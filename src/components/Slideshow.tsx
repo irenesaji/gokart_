@@ -97,12 +97,6 @@ export default function UpcomingEvents() {
                       {event.description}
                     </p>
                   </div>
-                  
-                  <Button 
-                    className="mt-4 w-full max-w-xs mx-auto opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/90 hover:bg-white text-black border border-gray-300 cursor-pointer"
-                  >
-                    Learn More
-                  </Button>
                 </div>
               </div>
             </div>
