@@ -42,7 +42,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/refunds" className={linkClasses}>
+                <Link href="/refund" className={linkClasses}>
                   Refund Policy
                 </Link>
               </li>
