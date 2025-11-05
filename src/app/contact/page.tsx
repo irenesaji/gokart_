@@ -190,7 +190,7 @@ export default function ContactPage() {
         <title>Contact Us | VGO Racing</title>
       </Head>
 
-      <section className="py-20 px-6 bg-gradient-to-b from-black to-gray-900">
+      <section className="py-20 px-6 bg-gray-900">
         <HeroSection />
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">

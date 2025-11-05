@@ -39,7 +39,7 @@ export default function AboutPage() {
             <div className="relative h-[500px] rounded-2xl overflow-hidden group">
               <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent z-10"></div>
               <Image
-                src="/background.jpeg"
+                src="/krishnan.webp"
                 alt="Founder Image"
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-700"

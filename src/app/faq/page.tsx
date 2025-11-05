@@ -108,18 +108,6 @@ export default function FAQPage() {
 
   return (
     <div className="min-h-screen bg-gray-900 text-white">
-      {/* Hero Section */}
-      <section className="relative h-[40vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-gray-900/80 via-gray-900/60 to-gray-900"></div>
-        <div className="relative z-10 max-w-7xl mx-auto px-6 text-center">
-          <h1 className="text-6xl font-bold bg-gradient-to-r from-red-500 to-red-700 bg-clip-text text-transparent mb-6">
-            Frequently Asked Questions
-          </h1>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            Find everything you need to know about VGO Racing.
-          </p>
-        </div>
-      </section>
 
       {/* FAQ Section */}
       <section className="relative py-16">

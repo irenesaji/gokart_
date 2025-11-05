@@ -6,171 +6,138 @@ import {
   FiCheckCircle,
   FiXCircle,
   FiAlertCircle,
-  FiCreditCard,
-  FiMail,
 } from "react-icons/fi";
 
 export default function RefundPolicyPage() {
   const policyItems = [
     {
-      title: "30-Day Refund Window",
-      description: "Request refunds within 30 days of purchase for most items.",
+      title: "24-Hour Cancellation Policy",
+      description: "Cancel your booking 24 hours before your scheduled session for a full refund.",
       icon: <FiClock />,
-      color: "green",
     },
     {
-      title: "Eligible Items",
-      description:
-        "Physical products, unused digital credits, and premium subscriptions.",
+      title: "Eligible Bookings",
+      description: "All racing packages and group bookings are eligible for refunds if cancelled within the timeframe.",
       icon: <FiCheckCircle />,
-      color: "blue",
     },
     {
-      title: "Non-Refundable Items",
-      description:
-        "Downloaded digital content, used game codes, and gift cards.",
+      title: "Late Cancellations",
+      description: "Cancellations made within 24 hours of your session may be subject to a cancellation fee.",
       icon: <FiXCircle />,
-      color: "red",
     },
     {
       title: "Processing Time",
-      description:
-        "Refunds processed within 3-5 business days to original payment method.",
+      description: "Approved refunds are processed within 5-7 business days to your original payment method.",
       icon: <FiRefreshCw />,
-      color: "purple",
     },
   ];
 
   const refundSteps = [
     {
       step: 1,
-      title: "Request Refund",
-      description:
-        "Go to Purchase History and click 'Request Refund' on eligible orders.",
+      title: "Contact Us",
+      description: "Call us at +91 7022254378 or email us with your booking details.",
     },
     {
       step: 2,
-      title: "Provide Reason",
-      description:
-        "Select refund reason and provide additional details if required.",
+      title: "Provide Booking Information",
+      description: "Share your booking reference number and reason for cancellation.",
     },
     {
       step: 3,
-      title: "Review Process",
-      description: "Our team reviews your request within 24-48 hours.",
+      title: "Verification Process",
+      description: "Our team verifies your booking and cancellation eligibility within 24 hours.",
     },
     {
       step: 4,
       title: "Refund Issued",
-      description:
-        "Approved refunds are processed to your original payment method.",
+      description: "Approved refunds are processed to your original payment method within 5-7 business days.",
     },
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-red-900 p-6">
-      <div className="max-w-4xl mx-auto">
-        {/* Header */}
-        <div className="mb-8">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-12 h-12 bg-gradient-to-br from-red-500 to-red-700 rounded-xl flex items-center justify-center">
-              <FiRefreshCw className="text-white text-2xl" />
-            </div>
-            <div>
-              <h1 className="text-4xl font-bold bg-gradient-to-r from-red-400 to-white bg-clip-text text-transparent">
-                Refund Policy
-              </h1>
-              <p className="text-gray-400 mt-1">
-                Learn about our refund terms and process
-              </p>
-            </div>
-          </div>
-        </div>
+    <div className="min-h-screen bg-gray-900 text-white">
 
-        {/* Policy Overview */}
-        <div className="grid md:grid-cols-2 gap-6 mb-8">
-          {policyItems.map((item, index) => (
-            <div
-              key={index}
-              className="bg-black/50 backdrop-blur-sm border border-red-500/20 rounded-xl p-6 hover:border-red-500/40 transition-all duration-300"
-            >
-              <div className="flex items-start gap-4">
-                <div className="text-2xl text-red-400">{item.icon}</div>
-                <div>
-                  <h3 className="text-lg font-semibold text-white mb-2">
-                    {item.title}
-                  </h3>
-                  <p className="text-gray-300">{item.description}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Refund Process */}
-        <div className="mb-8">
-          <h2 className="text-2xl font-bold text-white mb-6">
-            How to Request a Refund
-          </h2>
-          <div className="space-y-4">
-            {refundSteps.map((step, index) => (
+      {/* Policy Overview */}
+      <section className="relative py-16">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="grid md:grid-cols-2 gap-6 mb-16">
+            {policyItems.map((item, index) => (
               <div
                 key={index}
-                className="bg-black/50 backdrop-blur-sm border border-red-500/20 rounded-xl p-6 flex items-start gap-4"
+                className="bg-gradient-to-br from-black to-red-500/60 backdrop-blur border border-red-500/30 rounded-2xl p-6 shadow-xl hover:shadow-2xl hover:shadow-red-500/20 transition-all duration-300"
               >
-                <div className="w-8 h-8 bg-gradient-to-br from-red-500 to-red-700 rounded-full flex items-center justify-center text-white font-bold flex-shrink-0">
-                  {step.step}
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold text-white mb-1">
-                    {step.title}
-                  </h3>
-                  <p className="text-gray-300">{step.description}</p>
+                <div className="flex items-start gap-4">
+                  <div className="text-3xl text-red-400 mt-1">{item.icon}</div>
+                  <div>
+                    <h3 className="text-xl font-semibold text-white mb-2">
+                      {item.title}
+                    </h3>
+                    <p className="text-gray-300 leading-relaxed">{item.description}</p>
+                  </div>
                 </div>
               </div>
             ))}
           </div>
-        </div>
 
-        {/* Important Notes */}
-        <div className="bg-gradient-to-r from-yellow-500/10 to-orange-500/10 border border-yellow-500/20 rounded-xl p-6 mb-8">
-          <div className="flex items-start gap-3">
-            <FiAlertCircle className="text-yellow-400 text-xl flex-shrink-0 mt-1" />
-            <div>
-              <h3 className="text-lg font-semibold text-white mb-2">
-                Important Notes
-              </h3>
-              <ul className="text-gray-300 space-y-2">
-                <li>
-                  • Refunds are processed to the original payment method only
-                </li>
-                <li>
-                  • Digital items must be unused and not downloaded to be
-                  eligible
-                </li>
-                <li>
-                  • Partial refunds may apply for used subscription periods
-                </li>
-                <li>
-                  • All refund requests are subject to review and approval
-                </li>
-              </ul>
+          {/* Refund Process */}
+          <div className="mb-16">
+            <h2 className="text-3xl font-bold text-white mb-8 text-center">
+              How to Request a Refund
+            </h2>
+            <div className="space-y-4">
+              {refundSteps.map((step, index) => (
+                <div
+                  key={index}
+                  className="bg-gradient-to-br from-black to-red-500/60 backdrop-blur border border-red-500/30 rounded-2xl p-6 flex items-start gap-4 shadow-xl hover:shadow-2xl hover:shadow-red-500/20 transition-all duration-300"
+                >
+                  <div className="w-10 h-10 bg-gradient-to-br from-red-500 to-red-700 rounded-full flex items-center justify-center text-white font-bold text-lg flex-shrink-0">
+                    {step.step}
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-semibold text-white mb-2">
+                      {step.title}
+                    </h3>
+                    <p className="text-gray-300 leading-relaxed">{step.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Important Notes */}
+          <div className="bg-gradient-to-br from-black to-red-500/60 backdrop-blur border border-red-500/30 rounded-2xl p-8 shadow-xl">
+            <div className="flex items-start gap-4">
+              <FiAlertCircle className="text-red-400 text-3xl flex-shrink-0 mt-1" />
+              <div>
+                <h3 className="text-2xl font-semibold text-white mb-4">
+                  Important Information
+                </h3>
+                <ul className="text-gray-300 space-y-3 leading-relaxed">
+                  <li>
+                    • Refunds are processed to the original payment method only
+                  </li>
+                  <li>
+                    • Cancellations made 24+ hours in advance receive full refunds
+                  </li>
+                  <li>
+                    • Late cancellations (within 24 hours) may incur a 50% cancellation fee
+                  </li>
+                  <li>
+                    • No-shows are not eligible for refunds
+                  </li>
+                  <li>
+                    • All refund requests are subject to verification and approval
+                  </li>
+                  <li>
+                    • For special events and competitions, different terms may apply
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
-
-        {/* Quick Actions */}
-        <div className="grid md:grid-cols-2 gap-4">
-          <button className="bg-gradient-to-r from-red-500 to-red-700 text-white p-4 rounded-xl font-medium hover:shadow-lg hover:shadow-red-500/25 transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-2">
-            <FiCreditCard />
-            View Purchase History
-          </button>
-          <button className="bg-black/50 backdrop-blur-sm border border-red-500/20 text-white p-4 rounded-xl font-medium hover:border-red-500/40 transition-all duration-300 flex items-center justify-center gap-2">
-            <FiMail />
-            Contact Support
-          </button>
-        </div>
-      </div>
+      </section>
     </div>
   );
 }
