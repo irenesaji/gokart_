@@ -126,7 +126,7 @@ export default function Navbar() {
         </div>
 
         {/* Mobile Menu */}
-        <div className={`md:hidden fixed inset-0 bg-gradient-to-b from-red-950 via-black to-red-950 backdrop-blur-md z-51 flex flex-col items-center justify-center space-y-8 transition-all duration-300 ease-in-out pt-10 pb-10 ${mobileMenuOpen ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none'}`}
+        <div className={`md:hidden fixed inset-0 bg-black/95 backdrop-blur-md z-51 flex flex-col items-center justify-center space-y-8 transition-all duration-300 ease-in-out pt-10 pb-10 ${mobileMenuOpen ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none'}`}
           style={{ height: '100vh', top: '0' }}
         >
           <div className="overflow-y-auto w-full flex flex-col items-center space-y-6">
@@ -145,18 +145,18 @@ export default function Navbar() {
             {/* Auth Buttons - Mobile */}
             {!user ? (
               <div className="flex flex-col space-y-4 mt-4 w-full max-w-xs px-4">
-                <Link href="/login" prefetch={true}>
+                <Link href="/login" className="w-full" prefetch={true}>
                   <Button 
                     onClick={closeMobileMenu}
-                    className="w-full py-3 px-6 bg-white text-black hover:bg-gray-200 font-semibold"
+                    className="w-full py-4 px-10 bg-white text-black hover:bg-gray-200 font-semibold text-xl"
                   >
                     Login
                   </Button>
                 </Link>
-                <Link href="/register" prefetch={true}>
+                <Link href="/register" className="w-full" prefetch={true}>
                   <Button 
                     onClick={closeMobileMenu}
-                    className="w-full py-3 px-6 bg-red-600 hover:bg-red-700 font-semibold"
+                    className="w-full py-4 px-10 bg-white text-black hover:bg-gray-200 font-semibold text-xl"
                   >
                     Register
                   </Button>
@@ -164,15 +164,15 @@ export default function Navbar() {
               </div>
             ) : (
               <div className="flex flex-col space-y-4 mt-4 w-full max-w-xs px-4">
-                <Link href="/dashboard" prefetch={true}>
+                <Link href="/dashboard" className="w-full" prefetch={true}>
                   <Button 
                     onClick={closeMobileMenu}
-                    className="w-full py-3 px-6 flex items-center justify-center gap-2"
+                    className="w-full py-4 px-10 flex items-center justify-center gap-2 text-xl font-semibold"
                   >
                     <svg 
                       xmlns="http://www.w3.org/2000/svg" 
-                      width="18" 
-                      height="18" 
+                      width="20" 
+                      height="20" 
                       viewBox="0 0 24 24" 
                       fill="none" 
                       stroke="currentColor" 
