@@ -12,9 +12,9 @@ export default function CarAndTrackDetails() {
             <div className="bg-gray-800 p-3 rounded-lg">
               <LightningBoltIcon className="h-6 w-6 text-white" />
             </div>
-            <h3 className="text-2xl font-bold text-white">Go-Kart Specifications</h3>
+            <h3 className="text-xl sm:text-2xl font-bold text-white">Go-Kart Specifications</h3>
           </div>
-          <ul className="space-y-4 text-gray-200">
+          <ul className="space-y-4 text-base sm:text-lg text-gray-200">
             <li className="flex items-start gap-3">
               <LightningBoltIcon className="h-5 w-5 text-red-300 mt-1 flex-shrink-0" />
               <span>4000W electric motors with instant torque</span>
@@ -40,7 +40,7 @@ export default function CarAndTrackDetails() {
             <div className="bg-amber-600 p-3 rounded-lg">
               <TrophyIcon className="h-6 w-6 text-white" />
             </div>
-            <h3 className="text-2xl font-bold text-white">Today's Fastest Racer</h3>
+            <h3 className="text-xl sm:text-2xl font-bold text-white">Today's Fastest Racer</h3>
           </div>
           <div className="flex flex-col items-center text-center">
             <div className="relative w-24 h-24 rounded-full border-4 border-amber-400 mb-4 overflow-hidden">
@@ -51,8 +51,8 @@ export default function CarAndTrackDetails() {
                 className="object-cover"
               />
             </div>
-            <h4 className="text-xl font-bold text-white">Reevan D Mello</h4>
-            <p className="text-gray-300 mb-2">Lap Time: 42.15s</p>
+            <h4 className="text-lg sm:text-xl font-bold text-white">Reevan D Mello</h4>
+            <p className="text-base sm:text-lg text-gray-300 mb-2">Lap Time: 42.15s</p>
             <div className="bg-red-600/20 px-4 py-2 rounded-full">
               <span className="text-red-300 font-medium">New Record!</span>
             </div>
@@ -65,9 +65,9 @@ export default function CarAndTrackDetails() {
             <div className="bg-gray-800 p-3 rounded-lg">
               <LoopIcon className="h-6 w-6 text-white" />
             </div>
-            <h3 className="text-2xl font-bold text-white">Track Features</h3>
+            <h3 className="text-xl sm:text-2xl font-bold text-white">Track Features</h3>
           </div>
-          <ul className="space-y-4 text-gray-200">
+          <ul className="space-y-4 text-base sm:text-lg text-gray-200">
             <li className="flex items-start gap-3">
               <MapPinIcon className="h-5 w-5 text-red-300 mt-1 flex-shrink-0" />
               <span>500m professional circuit</span>
@@ -94,9 +94,9 @@ export default function CarAndTrackDetails() {
               <div className="bg-gray-800 p-3 rounded-lg">
                 <MapPinIcon className="h-6 w-6 text-white" />
               </div>
-              <h3 className="text-2xl font-bold text-white">Track Layout</h3>
+              <h3 className="text-xl sm:text-2xl font-bold text-white">Track Layout</h3>
             </div>
-            <p className="text-gray-300 mb-4">Our championship-level circuit design</p>
+            <p className="text-base sm:text-lg text-gray-300 mb-4">Our championship-level circuit design</p>
           </div>
           <div className="relative aspect-video w-full">
             <Image 
@@ -114,7 +114,7 @@ export default function CarAndTrackDetails() {
             <div className="bg-amber-600 p-3 rounded-lg">
               <TrophyIcon className="h-6 w-6 text-white" />
             </div>
-            <h3 className="text-2xl font-bold text-white">Venue Record Holder</h3>
+            <h3 className="text-xl sm:text-2xl font-bold text-white">Venue Record Holder</h3>
           </div>
           <div className="flex flex-col items-center text-center">
             <div className="relative w-24 h-24 rounded-full border-4 border-amber-400 mb-4 overflow-hidden">
@@ -125,8 +125,8 @@ export default function CarAndTrackDetails() {
                 className="object-cover"
               />
             </div>
-            <h4 className="text-xl font-bold text-white">Lance Stroll</h4>
-            <p className="text-gray-300 mb-2">Lap Time: 39.87s</p>
+            <h4 className="text-lg sm:text-xl font-bold text-white">Lance Stroll</h4>
+            <p className="text-base sm:text-lg text-gray-300 mb-2">Lap Time: 39.87s</p>
             <div className="bg-amber-500/20 px-4 py-2 rounded-full">
               <span className="text-amber-300 font-medium">Unbeaten since 2023</span>
             </div>
@@ -139,20 +139,20 @@ export default function CarAndTrackDetails() {
             <div className="bg-gray-800 p-3 rounded-lg">
               <TimerIcon className="h-6 w-6 text-white" />
             </div>
-            <h3 className="text-2xl font-bold text-white">Operating Hours</h3>
+            <h3 className="text-xl sm:text-2xl font-bold text-white">Operating Hours</h3>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-black/20 p-4 rounded-xl">
-              <h4 className="text-lg font-semibold text-white mb-2">Weekdays</h4>
-              <p className="text-red-300 text-lg font-medium">12:00 PM – 10:00 PM</p>
+              <h4 className="text-base sm:text-lg font-bold text-white mb-2">Weekdays</h4>
+              <p className="text-red-300 text-base sm:text-lg font-medium">12:00 PM – 10:00 PM</p>
             </div>
             <div className="bg-black/20 p-4 rounded-xl">
-              <h4 className="text-lg font-semibold text-white mb-2">Weekends</h4>
-              <p className="text-red-300 text-lg font-medium">10:00 AM – 11:00 PM</p>
+              <h4 className="text-base sm:text-lg font-bold text-white mb-2">Weekends</h4>
+              <p className="text-red-300 text-base sm:text-lg font-medium">10:00 AM – 11:00 PM</p>
             </div>
           </div>
           <div className="mt-6 bg-black/20 p-4 rounded-lg">
-            <p className="text-gray-300 text-sm">Last entry 30 minutes before closing</p>
+            <p className="text-gray-300 text-sm sm:text-base">Last entry 30 minutes before closing</p>
           </div>
         </div>
       </div>

@@ -75,10 +75,10 @@ export default function ContactPage() {
     <section className="py-20 px-6 bg-gray-900">
       {/* Hero Section */}
       <div className="text-center mb-12">
-        <h1 className="text-4xl font-extrabold mb-4 tracking-tight bg-gradient-to-r from-red-500 to-red-700 bg-clip-text text-transparent">
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 tracking-tight bg-gradient-to-r from-red-500 to-red-700 bg-clip-text text-transparent">
           Contact Us
         </h1>
-        <p className="text-gray-400 max-w-2xl mx-auto">
+        <p className="text-base sm:text-lg text-gray-400 max-w-2xl mx-auto">
           Have questions, feedback, or want to collaborate? We'd love to hear from you.
         </p>
       </div>
@@ -92,7 +92,7 @@ export default function ContactPage() {
           >
             <div className="flex items-center gap-3 mb-4 text-red-500 text-3xl">
               {card.icon}
-              <h3 className="text-xl font-semibold text-white">{card.title}</h3>
+              <h3 className="text-xl sm:text-2xl font-bold text-white">{card.title}</h3>
             </div>
             <div className="space-y-2">
               {card.content.map((item, idx) => (

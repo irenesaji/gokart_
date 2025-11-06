@@ -2,7 +2,7 @@
 export default function Testimonials() {
   return (
     <section className="space-y-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-12">
-        <h2 className="text-4xl font-extrabold text-center mb-10 bg-gradient-to-r from-red-500 to-red-700 bg-clip-text text-transparent">
+        <h2 className="text-3xl sm:text-4xl font-bold text-center mb-10 bg-gradient-to-r from-red-500 to-red-700 bg-clip-text text-transparent">
           What Our Racers Say
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">

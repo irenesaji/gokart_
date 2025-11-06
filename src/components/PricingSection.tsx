@@ -5,7 +5,7 @@ import Link from 'next/link'
 export default function PricingSection() {
   return (
     <section className="space-y-8 py-12">
-      <h2 className="text-4xl font-extrabold text-center">Pricing Packages</h2>
+      <h2 className="text-3xl sm:text-4xl font-bold text-center bg-gradient-to-r from-red-500 to-red-700 bg-clip-text text-transparent">Pricing Packages</h2>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 px-4 sm:px-6 md:px-8 lg:px-10 xl:px-0 max-w-6xl mx-auto">
         {/* Basic Package */}
@@ -78,7 +78,7 @@ function PricingCard({
       )}
 
       <div className="border-b border-red-500 bg-gradient-to-b from-black to-red-500/60 backdrop-blur p-4 text-center">
-        <h3 className="text-white font-bold text-xl">{title}</h3>
+        <h3 className="text-white font-bold text-lg sm:text-xl">{title}</h3>
       </div>
 
       <div className="p-6 flex flex-col flex-1 bg-gradient-to-t from-black to-red-500/50 backdrop-blur">

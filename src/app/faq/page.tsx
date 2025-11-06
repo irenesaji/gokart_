@@ -123,7 +123,7 @@ export default function FAQPage() {
                   className="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-red-500/10 transition-colors"
                 >
                   <div className="flex-1 pr-4">
-                    <h3 className="text-lg font-semibold text-white">{faq.question}</h3>
+                    <h3 className="text-base sm:text-lg font-bold text-white">{faq.question}</h3>
                   </div>
                   <svg
                     className={`w-6 h-6 text-red-500 transform transition-transform duration-300 flex-shrink-0 ${
@@ -142,7 +142,7 @@ export default function FAQPage() {
                   }`}
                 >
                   <div className="px-6 pb-5 pt-2 border-t border-red-500/20">
-                    <p className="text-gray-300 leading-relaxed">{faq.answer}</p>
+                    <p className="text-base sm:text-lg text-gray-300 leading-relaxed">{faq.answer}</p>
                   </div>
                 </div>
               </div>

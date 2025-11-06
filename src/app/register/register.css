@@ -18,99 +18,26 @@
   box-sizing: border-box;
 }
 
-/* Animated Background Particles - scoped to register page */
-.register-page-wrapper::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image: 
-    radial-gradient(circle at 20% 30%, rgba(255, 0, 0, 0.1) 0%, transparent 50%),
-    radial-gradient(circle at 80% 70%, rgba(139, 0, 0, 0.15) 0%, transparent 60%);
-  animation: backgroundPulse 8s ease-in-out infinite alternate;
-  z-index: -1;
-}
-
-@keyframes backgroundPulse {
-  0% { opacity: 0.3; transform: scale(1); }
-  100% { opacity: 0.6; transform: scale(1.05); }
-}
-
-/* Parallax Effect - scoped to register page */
-.register-page-wrapper::after {
-  content: '';
-  position: absolute;
-  top: -10%;
-  left: -10%;
-  width: 120%;
-  height: 120%;
-  background: 
-    radial-gradient(ellipse at 30% 40%, rgba(255, 0, 0, 0.08) 0%, transparent 50%),
-    radial-gradient(ellipse at 70% 60%, rgba(139, 0, 0, 0.12) 0%, transparent 60%);
-  animation: parallaxRotate 20s linear infinite;
-  z-index: -2;
-}
-
-@keyframes parallaxRotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
 .register-container {
-  max-width: 480px;
-  margin: 50px auto;
+  max-width: 600px;
+  margin: 0 auto;
   padding: 0;
   position: relative;
   z-index: 10;
-  animation: containerEntry 1s ease-out;
-}
-
-@keyframes containerEntry {
-  from {
-    opacity: 0;
-    transform: translateY(40px) scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
 }
 
 /* Glassmorphism Card Effect */
 .register-container {
-  background: rgba(15, 15, 15, 0.4);
+  background: linear-gradient(135deg, rgba(20, 20, 20, 0.95) 0%, rgba(30, 10, 10, 0.95) 50%, rgba(20, 20, 20, 0.95) 100%);
   backdrop-filter: blur(20px);
-  border: 2px solid rgba(255, 0, 0, 0.2);
+  border: 2px solid rgba(255, 0, 0, 0.3);
   border-radius: 20px;
   box-shadow: 
-    0 8px 32px rgba(0, 0, 0, 0.4),
+    0 8px 32px rgba(0, 0, 0, 0.6),
     inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 0 0 1px rgba(255, 0, 0, 0.1);
+    0 0 20px rgba(255, 0, 0, 0.2);
   position: relative;
   overflow: hidden;
-}
-
-/* Animated Border Glow */
-.register-container::before {
-  content: '';
-  position: absolute;
-  top: -2px;
-  left: -2px;
-  right: -2px;
-  bottom: -2px;
-  border-radius: 22px;
-  background: linear-gradient(45deg, #ff0000, transparent, #8b0000, transparent, #ff0000);
-  background-size: 300% 300%;
-  z-index: -1;
-  animation: borderGlow 4s ease infinite;
-  opacity: 0.6;
-}
-
-@keyframes borderGlow {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
 }
 
 /* Title Styling - Same as Login */
@@ -129,18 +56,6 @@
   -webkit-text-fill-color: transparent;
   background-clip: text;
   position: relative;
-  animation: titleGlow 3s ease-in-out infinite alternate;
-}
-
-@keyframes titleGlow {
-  from { 
-    text-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
-    transform: scale(1);
-  }
-  to { 
-    text-shadow: 0 0 35px rgba(255, 0, 0, 0.9), 0 0 50px rgba(255, 0, 0, 0.4);
-    transform: scale(1.02);
-  }
 }
 
 /* Form Wrapper */
@@ -210,7 +125,6 @@
     0 0 25px rgba(255, 0, 0, 0.5),
     inset 0 0 15px rgba(255, 0, 0, 0.1),
     0 4px 15px rgba(0, 0, 0, 0.4);
-  transform: translateY(-3px) scale(1.02);
   color: #ffffff;
 }
 
@@ -221,7 +135,6 @@
   box-shadow: 
     0 0 15px rgba(255, 0, 0, 0.2),
     inset 0 2px 4px rgba(0, 0, 0, 0.3);
-  transform: translateY(-1px);
 }
 
 /* Button Base Styles - scoped to register container */
@@ -249,12 +162,10 @@
   color: rgba(255, 255, 255, 0.4);
   cursor: not-allowed;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-  transform: none;
   opacity: 0.6;
 }
 
 .register-container button:disabled:hover {
-  transform: none;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
   background-position: 0% 0%;
 }
@@ -267,7 +178,6 @@
 }
 
 .register-container button[type="button"]:hover:not(:disabled) {
-  background-position: 100% 0%;
   border-color: #ff0000;
   box-shadow: 
     0 10px 30px rgba(0, 0, 0, 0.6),
@@ -283,54 +193,16 @@
   letter-spacing: 1px;
 }
 
-/* Button Shine Effect */
-.register-container button::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-  transition: left 0.6s ease;
-}
-
+/* Button Hover Effect */
 .register-container button:hover:not(:disabled) {
-  background-position: 100% 0%;
-  transform: translateY(-3px) scale(1.02);
   box-shadow: 
     0 10px 30px rgba(255, 0, 0, 0.6),
     0 0 20px rgba(255, 0, 0, 0.4);
   text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
 }
 
-.register-container button:hover:not(:disabled)::before {
-  left: 100%;
-}
-
 .register-container button:active:not(:disabled) {
-  transform: translateY(-1px) scale(1.01);
   transition: transform 0.1s ease;
-}
-
-/* Loading State Animation */
-.register-container button:disabled.loading::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 20px;
-  height: 20px;
-  margin: -10px 0 0 -10px;
-  border: 2px solid transparent;
-  border-top: 2px solid rgba(255, 255, 255, 0.6);
-  border-radius: 50%;
-  animation: buttonSpinner 1s linear infinite;
-}
-
-@keyframes buttonSpinner {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
 }
 
 /* Error Message Styling - scoped to register container */
@@ -341,24 +213,11 @@
   text-align: center;
   margin-top: 10px;
   text-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
-  animation: errorPulse 1.5s ease-in-out infinite alternate;
   padding: 12px;
   background: rgba(255, 0, 0, 0.1);
   border: 1px solid rgba(255, 0, 0, 0.3);
   border-radius: 8px;
   backdrop-filter: blur(10px);
-}
-
-@keyframes errorPulse {
-  from { 
-    opacity: 0.7; 
-    transform: scale(1);
-  }
-  to { 
-    opacity: 1; 
-    transform: scale(1.02);
-    text-shadow: 0 0 20px rgba(255, 0, 0, 1);
-  }
 }
 
 /* Success Message Styling - scoped to register container */
@@ -369,24 +228,11 @@
   text-align: center;
   margin-top: 10px;
   text-shadow: 0 0 15px rgba(0, 255, 0, 0.7);
-  animation: successPulse 1.5s ease-in-out infinite alternate;
   padding: 12px;
   background: rgba(0, 255, 0, 0.1);
   border: 1px solid rgba(0, 255, 0, 0.3);
   border-radius: 8px;
   backdrop-filter: blur(10px);
-}
-
-@keyframes successPulse {
-  from { 
-    opacity: 0.7; 
-    transform: scale(1);
-  }
-  to { 
-    opacity: 1; 
-    transform: scale(1.02);
-    text-shadow: 0 0 20px rgba(0, 255, 0, 1);
-  }
 }
 
 /* OTP Section Styling - scoped to register container */
@@ -396,20 +242,6 @@
   padding: 20px;
   background: rgba(0, 50, 0, 0.1);
   backdrop-filter: blur(10px);
-  animation: otpSectionSlide 0.5s ease-out;
-}
-
-@keyframes otpSectionSlide {
-  from {
-    opacity: 0;
-    transform: translateY(-20px);
-    max-height: 0;
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    max-height: 300px;
-  }
 }
 
 /* Resend Section - scoped to register container */
@@ -440,7 +272,6 @@
     0 6px 20px rgba(0, 0, 0, 0.6),
     0 0 15px rgba(255, 0, 0, 0.3) !important;
   color: #ffffff !important;
-  transform: translateY(-2px) scale(1.02) !important;
 }
 
 .register-container .resend-btn:disabled {
@@ -449,12 +280,10 @@
   color: rgba(255, 255, 255, 0.4) !important;
   cursor: not-allowed !important;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
-  transform: none !important;
   opacity: 0.6 !important;
 }
 
 .register-container .resend-btn:disabled:hover {
-  transform: none !important;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
 }
 
@@ -516,37 +345,7 @@
   }
 }
 
-/* Additional Particle Effects (CSS-only) - scoped to register container */
-.register-container::after {
-  content: '';
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  top: 0;
-  left: 0;
-  background-image:
-    radial-gradient(2px 2px at 20px 30px, rgba(255, 0, 0, 0.3), transparent),
-    radial-gradient(1px 1px at 40px 70px, rgba(255, 0, 0, 0.4), transparent),
-    radial-gradient(1px 1px at 90px 40px, rgba(255, 0, 0, 0.3), transparent),
-    radial-gradient(2px 2px at 130px 80px, rgba(255, 0, 0, 0.4), transparent);
-  background-repeat: repeat;
-  background-size: 200px 100px;
-  animation: particleFloat 6s ease-in-out infinite alternate;
-  pointer-events: none;
-  z-index: -1;
-  border-radius: 20px;
-}
 
-@keyframes particleFloat {
-  0% { 
-    transform: translateY(0px);
-    opacity: 0.3;
-  }
-  100% { 
-    transform: translateY(-10px);
-    opacity: 0.6;
-  }
-}
 
 /* ============================= */
 /* Custom Phone Input Styling    */

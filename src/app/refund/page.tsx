@@ -70,10 +70,10 @@ export default function RefundPolicyPage() {
                 <div className="flex items-start gap-4">
                   <div className="text-3xl text-red-400 mt-1">{item.icon}</div>
                   <div>
-                    <h3 className="text-xl font-semibold text-white mb-2">
+                    <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
                       {item.title}
                     </h3>
-                    <p className="text-gray-300 leading-relaxed">{item.description}</p>
+                    <p className="text-base sm:text-lg text-gray-300 leading-relaxed">{item.description}</p>
                   </div>
                 </div>
               </div>
@@ -82,7 +82,7 @@ export default function RefundPolicyPage() {
 
           {/* Refund Process */}
           <div className="mb-16">
-            <h2 className="text-3xl font-bold text-white mb-8 text-center">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-8 text-center">
               How to Request a Refund
             </h2>
             <div className="space-y-4">
@@ -95,10 +95,10 @@ export default function RefundPolicyPage() {
                     {step.step}
                   </div>
                   <div>
-                    <h3 className="text-xl font-semibold text-white mb-2">
+                    <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
                       {step.title}
                     </h3>
-                    <p className="text-gray-300 leading-relaxed">{step.description}</p>
+                    <p className="text-base sm:text-lg text-gray-300 leading-relaxed">{step.description}</p>
                   </div>
                 </div>
               ))}

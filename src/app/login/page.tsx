@@ -123,7 +123,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="login-page-wrapper">
+    <div className="bg-gray-900 min-h-screen flex items-center justify-center py-8">
       <div className="login-container">
         <h2>Login</h2>
         

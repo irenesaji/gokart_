@@ -221,7 +221,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="register-page-wrapper">
+    <div className="bg-gray-900 min-h-screen flex items-center justify-center py-8">
       <div className="register-container">
         <h2>Register</h2>
       <form
