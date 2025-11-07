@@ -11,11 +11,11 @@ import Map from "@/components/Map";
 import Hero from "@/components/Hero";
 
 const leaderboardData = [
-  { position: 1, name: "Rahul Sharma", pfp: "/racers/pfp1.png", score: 42 },
-  { position: 2, name: "Priya Patel", pfp: "/racers/pfp2.png", score: 38 },
-  { position: 3, name: "Arjun Kapoor", pfp: "/racers/pfp3.png", score: 35 },
-  { position: 4, name: "Neha Gupta", pfp: "/racers/pfp4.png", score: 32 },
-  { position: 5, name: "Vikram Singh", pfp: "/racers/pfp5.png", score: 28 }
+  { position: 1, name: "Rahul Sharma", pfp: "/racers/pfp1.avif", score: 42 },
+  { position: 2, name: "Priya Patel", pfp: "/racers/pfp2.avif", score: 38 },
+  { position: 3, name: "Arjun Kapoor", pfp: "/racers/pfp3.avif", score: 35 },
+  { position: 4, name: "Neha Gupta", pfp: "/racers/pfp4.avif", score: 32 },
+  { position: 5, name: "Vikram Singh", pfp: "/racers/pfp5.avif", score: 28 }
 ];
 
 export default function Home() {

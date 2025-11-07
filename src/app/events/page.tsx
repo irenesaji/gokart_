@@ -37,7 +37,7 @@ const eventsData: Event[] = [
     duration: "Full Day",
     location: "VGO Racing Track, Main Arena",
     description: "The ultimate racing championship featuring professional racers competing for the grand prize. Experience high-speed action and intense competition.",
-    image: "/gallery/gallery1.jpg",
+    image: "/gallery/gallery1.avif",
     participants: 45,
     maxParticipants: 64,
     prize: "₹1,00,000",

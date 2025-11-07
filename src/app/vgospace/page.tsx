@@ -25,11 +25,11 @@ type Post = {
 
 // Dummy data
 const dummyUsers: User[] = [
-  { id: "1", name: "Rahul Sharma", avatar: "/racers/pfp1.png", role: "Racer" },
-  { id: "2", name: "Priya Patel", avatar: "/racers/pfp2.png", role: "Admin" },
-  { id: "3", name: "Arjun Kapoor", avatar: "/racers/pfp3.png", role: "Racer" },
-  { id: "4", name: "Neha Gupta", avatar: "/racers/pfp4.png", role: "Moderator" },
-  { id: "5", name: "Vikram Singh", avatar: "/racers/pfp5.png", role: "Member" },
+  { id: "1", name: "Rahul Sharma", avatar: "/racers/pfp1.avif", role: "Racer" },
+  { id: "2", name: "Priya Patel", avatar: "/racers/pfp2.avif", role: "Admin" },
+  { id: "3", name: "Arjun Kapoor", avatar: "/racers/pfp3.avif", role: "Racer" },
+  { id: "4", name: "Neha Gupta", avatar: "/racers/pfp4.avif", role: "Moderator" },
+  { id: "5", name: "Vikram Singh", avatar: "/racers/pfp5.avif", role: "Member" },
 ];
 
 const dummyPosts: Post[] = [

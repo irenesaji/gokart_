@@ -6,7 +6,7 @@ export default function Hero() {
   return (
     <section
         className="relative flex flex-col items-center justify-center text-center space-y-6 sm:space-y-8 md:space-y-10 min-h-[85vh] sm:min-h-[92vh] bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/hero-bg.jpeg')" }}
+        style={{ backgroundImage: "url('/hero-bg.avif')" }}
     >
         {/* Optional: dark overlay */}
         

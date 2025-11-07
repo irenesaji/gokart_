@@ -18,35 +18,35 @@ const hallOfFameWinners: Winner[] = [
     name: "Rahul Sharma",
     year: "2024",
     time: "1:42.38",
-    avatar: "/racers/pfp1.png"
+    avatar: "/racers/pfp1.avif"
   },
   {
     id: "2",
     name: "Priya Patel",
     year: "2024",
     time: "1:44.12",
-    avatar: "/racers/pfp2.png"
+    avatar: "/racers/pfp2.avif"
   },
   {
     id: "3",
     name: "Arjun Kapoor",
     year: "2023",
     time: "1:41.89",
-    avatar: "/racers/pfp3.png"
+    avatar: "/racers/pfp3.avif"
   },
   {
     id: "4",
     name: "Neha Gupta",
     year: "2023",
     time: "1:46.55",
-    avatar: "/racers/pfp4.png"
+    avatar: "/racers/pfp4.avif"
   },
   {
     id: "5",
     name: "Vikram Singh",
     year: "2022",
     time: "1:43.76",
-    avatar: "/racers/pfp5.png"
+    avatar: "/racers/pfp5.avif"
   }
 ];
 

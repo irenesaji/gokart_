@@ -10,7 +10,7 @@ export default function Testimonials() {
         <div className="bg-gradient-to-br from-black to-red-500/60 backdrop-blur border border-red-500/30 shadow-xl hover:shadow-2xl hover:shadow-red-500/20 p-6 rounded-2xl space-y-4 transition-all duration-300">
             <div className="flex items-center space-x-3">
             <img
-                src="/testimonials/pfp1.png"
+                src="/testimonials/pfp1.avif"
                 alt="Anush Shetty"
                 className="h-12 w-12 rounded-full object-cover border-2 border-red-500/50"
             />

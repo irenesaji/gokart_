@@ -45,7 +45,7 @@ export default function CarAndTrackDetails() {
           <div className="flex flex-col items-center text-center">
             <div className="relative w-24 h-24 rounded-full border-4 border-amber-400 mb-4 overflow-hidden">
               <Image 
-                src="/asianRacer.webp" 
+                src="/asianRacer.avif" 
                 alt="Today's fastest racer"
                 fill
                 className="object-cover"
@@ -97,7 +97,7 @@ export default function CarAndTrackDetails() {
           </div>
           <div className="relative aspect-video w-full">
             <Image 
-              src="/gallery/staringDriver.png" 
+              src="/gallery/staringDriver.avif" 
               alt="Track map"
               fill
               className="object-cover"
@@ -116,7 +116,7 @@ export default function CarAndTrackDetails() {
           <div className="flex flex-col items-center text-center">
             <div className="relative w-24 h-24 rounded-full border-4 border-amber-400 mb-4 overflow-hidden">
               <Image 
-                src="/asianRacer.webp" 
+                src="/asianRacer.avif" 
                 alt="Venue's fastest racer"
                 fill
                 className="object-cover"

@@ -4,21 +4,21 @@ import Image from 'next/image';
 
 export default function Gallery() {
   const topRowImages = [
-  { src: '/gallery/gallery1.jpg', link: 'https://www.instagram.com/vanorarobots/' },
-  { src: '/gallery/gallery2.png', link: 'https://www.instagram.com/vanorarobots/' },
-  { src: '/gallery/gallery3.jpeg', link: 'https://www.instagram.com/vanorarobots/' },
-  { src: '/gallery/gallery4.jpg', link: 'https://www.instagram.com/vanorarobots/' },
-  { src: '/gallery/gallery5.png', link: 'https://www.instagram.com/vanorarobots/' },
-  { src: '/gallery/gallery6.jpg', link: 'https://www.instagram.com/vanorarobots/' },
+  { src: '/gallery/gallery1.avif', link: 'https://www.instagram.com/vanorarobots/' },
+  { src: '/gallery/gallery2.avif', link: 'https://www.instagram.com/vanorarobots/' },
+  { src: '/gallery/gallery3.avif', link: 'https://www.instagram.com/vanorarobots/' },
+  { src: '/gallery/gallery4.avif', link: 'https://www.instagram.com/vanorarobots/' },
+  { src: '/gallery/gallery5.avif', link: 'https://www.instagram.com/vanorarobots/' },
+  { src: '/gallery/gallery6.avif', link: 'https://www.instagram.com/vanorarobots/' },
 ];
 
 const bottomRowImages = [
-  { src: '/gallery/gallery7.jpg', link: 'https://www.instagram.com/vanorarobots/' },
-  { src: '/gallery/gallery8.jpeg', link: 'https://www.instagram.com/vanorarobots/' },
-  { src: '/gallery/gallery9.jpeg', link: 'https://www.instagram.com/vanorarobots/' },
-  { src: '/gallery/gallery10.jpeg', link: 'https://www.instagram.com/vanorarobots/' },
-  { src: '/gallery/gallery11.jpg', link: 'https://www.instagram.com/vanorarobots/' },
-  { src: '/gallery/gallery12.png', link: 'https://www.instagram.com/vanorarobots/' },
+  { src: '/gallery/gallery7.avif', link: 'https://www.instagram.com/vanorarobots/' },
+  { src: '/gallery/gallery8.avif', link: 'https://www.instagram.com/vanorarobots/' },
+  { src: '/gallery/gallery9.avif', link: 'https://www.instagram.com/vanorarobots/' },
+  { src: '/gallery/gallery10.avif', link: 'https://www.instagram.com/vanorarobots/' },
+  { src: '/gallery/gallery11.avif', link: 'https://www.instagram.com/vanorarobots/' },
+  { src: '/gallery/gallery12.avif', link: 'https://www.instagram.com/vanorarobots/' },
 ];
 
 
