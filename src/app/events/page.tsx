@@ -311,21 +311,6 @@ export default function EventsPage() {
                         <div className="text-gray-400">{event.time}</div>
                       </div>
                     </div>
-                    <div className="flex items-start gap-2">
-                      <span className="text-red-500">📍</span>
-                      <span>{event.location}</span>
-                    </div>
-                    <div className="flex items-start gap-2">
-                      <span className="text-red-500">⏱️</span>
-                      <span>{event.duration}</span>
-                    </div>
-                    
-                    {event.participants !== undefined && event.maxParticipants && (
-                      <div className="flex items-start gap-2">
-                        <span className="text-red-500">👥</span>
-                        <span>{event.participants} / {event.maxParticipants} registered</span>
-                      </div>
-                    )}
 
                     {event.prize && (
                       <div className="flex items-start gap-2">
@@ -351,15 +336,6 @@ export default function EventsPage() {
                           </li>
                         ))}
                       </ul>
-                    </div>
-                  )}
-
-                  {/* Registration Deadline */}
-                  {event.registrationDeadline && event.status === "upcoming" && (
-                    <div className="p-2 bg-yellow-500/10 border border-yellow-500/30 rounded-lg">
-                      <div className="text-xs text-yellow-400 font-semibold">
-                        ⏰ Register by {event.registrationDeadline}
-                      </div>
                     </div>
                   )}
                 </div>

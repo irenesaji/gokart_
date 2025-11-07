@@ -9,8 +9,8 @@ export default function CarAndTrackDetails() {
         {/* Box 1: Go-Kart Details */}
         <div className="bg-gradient-to-br from-black to-red-500/60 backdrop-blur rounded-2xl p-6 shadow-xl hover:shadow-2xl hover:shadow-red-500/20 transition-all duration-300 group border border-red-500/30">
           <div className="flex items-center gap-3 mb-6">
-            <div className="bg-gray-800 p-3 rounded-lg">
-              <LightningBoltIcon className="h-6 w-6 text-white" />
+            <div className="bg-white p-3 rounded-lg">
+              <LightningBoltIcon className="h-6 w-6 text-gray-800" />
             </div>
             <h3 className="text-xl sm:text-2xl font-bold text-white">Go-Kart Specifications</h3>
           </div>
@@ -38,7 +38,7 @@ export default function CarAndTrackDetails() {
         <div className="bg-gradient-to-br from-black to-red-500/60 backdrop-blur rounded-2xl p-6 shadow-xl hover:shadow-2xl hover:shadow-red-500/20 transition-all duration-300 group border border-red-500/30">
           <div className="flex items-center gap-3 mb-6">
             <div className="bg-amber-600 p-3 rounded-lg">
-              <TrophyIcon className="h-6 w-6 text-white" />
+              <TrophyIcon className="h-6 w-6 text-gray-800" />
             </div>
             <h3 className="text-xl sm:text-2xl font-bold text-white">Today's Fastest Racer</h3>
           </div>
@@ -62,8 +62,8 @@ export default function CarAndTrackDetails() {
         {/* Box 3: Track Details */}
         <div className="bg-gradient-to-br from-black to-red-500/60 backdrop-blur rounded-2xl p-6 shadow-xl hover:shadow-2xl hover:shadow-red-500/20 transition-all duration-300 group border border-red-500/30">
           <div className="flex items-center gap-3 mb-6">
-            <div className="bg-gray-800 p-3 rounded-lg">
-              <LoopIcon className="h-6 w-6 text-white" />
+            <div className="bg-white p-3 rounded-lg">
+              <LoopIcon className="h-6 w-6 text-gray-800" />
             </div>
             <h3 className="text-xl sm:text-2xl font-bold text-white">Track Features</h3>
           </div>
@@ -91,8 +91,8 @@ export default function CarAndTrackDetails() {
         <div className="bg-gradient-to-br from-black to-red-500/60 backdrop-blur rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl hover:shadow-red-500/20 transition-all duration-300 group border border-red-500/30">
           <div className="p-6">
             <div className="flex items-center gap-3 mb-4">
-              <div className="bg-gray-800 p-3 rounded-lg">
-                <MapPinIcon className="h-6 w-6 text-white" />
+              <div className="bg-white p-3 rounded-lg">
+                <MapPinIcon className="h-6 w-6 text-gray-800" />
               </div>
               <h3 className="text-xl sm:text-2xl font-bold text-white">Track Layout</h3>
             </div>
@@ -112,7 +112,7 @@ export default function CarAndTrackDetails() {
         <div className="bg-gradient-to-br from-black to-red-500/60 backdrop-blur rounded-2xl p-6 shadow-xl hover:shadow-2xl hover:shadow-red-500/20 transition-all duration-300 group border border-red-500/30">
           <div className="flex items-center gap-3 mb-6">
             <div className="bg-amber-600 p-3 rounded-lg">
-              <TrophyIcon className="h-6 w-6 text-white" />
+              <TrophyIcon className="h-6 w-6 text-gray-800" />
             </div>
             <h3 className="text-xl sm:text-2xl font-bold text-white">Venue Record Holder</h3>
           </div>
@@ -136,8 +136,8 @@ export default function CarAndTrackDetails() {
         {/* Box 6: Operating Hours */}
         <div className="bg-gradient-to-br from-black to-red-500/60 backdrop-blur rounded-2xl p-6 shadow-xl hover:shadow-2xl hover:shadow-red-500/20 transition-all duration-300 group border border-red-500/30">
           <div className="flex items-center gap-3 mb-6">
-            <div className="bg-gray-800 p-3 rounded-lg">
-              <TimerIcon className="h-6 w-6 text-white" />
+            <div className="bg-white p-3 rounded-lg">
+              <TimerIcon className="h-6 w-6 text-gray-800" />
             </div>
             <h3 className="text-xl sm:text-2xl font-bold text-white">Operating Hours</h3>
           </div>
