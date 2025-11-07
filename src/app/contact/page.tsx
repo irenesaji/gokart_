@@ -75,7 +75,7 @@ export default function ContactPage() {
     <section className="py-20 px-6 bg-gray-900">
       {/* Hero Section */}
       <div className="text-center mb-12">
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 tracking-tight bg-gradient-to-r from-red-500 to-red-700 bg-clip-text text-transparent">
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 tracking-tight text-white">
           Contact Us
         </h1>
         <p className="text-base sm:text-lg text-gray-400 max-w-2xl mx-auto">

@@ -359,7 +359,7 @@
 }
 
 .register-container .phone-input-container select {
-  width: 80px; /* dropdown stays small */
+  width: 100px; /* dropdown with comfortable spacing */
   flex-shrink: 0;
 }
 

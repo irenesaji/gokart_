@@ -326,9 +326,9 @@
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
-/* Make dropdown smaller - scoped to login container */
+/* Make dropdown comfortable - scoped to login container */
 .login-container .phone-input-container select {
-  width: 80px;
+  width: 100px;
   flex-shrink: 0;
   cursor: pointer;
   appearance: none;

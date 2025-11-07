@@ -9,7 +9,7 @@ export default function AboutPage() {
       <section className="relative h-[60vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-gray-900/80 via-gray-900/60 to-gray-900"></div>
         <div className="relative z-10 max-w-7xl mx-auto px-6 text-center">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-red-500 to-red-700 bg-clip-text text-transparent mb-6">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
             Your Safety, Our Technology
           </h1>
           <p className="text-base sm:text-lg text-gray-300 max-w-3xl mx-auto">
@@ -24,7 +24,7 @@ export default function AboutPage() {
         <div className="relative z-10 max-w-7xl mx-auto px-6">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
-              <h2 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-red-500 to-red-700 bg-clip-text text-transparent">
+              <h2 className="text-3xl sm:text-4xl font-bold text-white">
                 Our Founder's Vision
               </h2>
               <div className="space-y-4 text-gray-300">
@@ -95,7 +95,7 @@ export default function AboutPage() {
       {/* Mission Statement */}
       <section className="relative py-16">
         <div className="max-w-7xl mx-auto px-6 text-center">
-          <h2 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-red-500 to-red-700 bg-clip-text text-transparent mb-8">
+          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-8">
             Our Mission
           </h2>
           <p className="text-base sm:text-lg text-gray-300 max-w-4xl mx-auto leading-relaxed">

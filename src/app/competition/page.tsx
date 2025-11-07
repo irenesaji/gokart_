@@ -8,7 +8,6 @@ type Winner = {
   name: string;
   year: string;
   time: string;
-  category: string;
   avatar: string;
 };
 
@@ -19,7 +18,6 @@ const hallOfFameWinners: Winner[] = [
     name: "Rahul Sharma",
     year: "2024",
     time: "1:42.38",
-    category: "Professional",
     avatar: "/racers/pfp1.png"
   },
   {
@@ -27,7 +25,6 @@ const hallOfFameWinners: Winner[] = [
     name: "Priya Patel",
     year: "2024",
     time: "1:44.12",
-    category: "Amateur",
     avatar: "/racers/pfp2.png"
   },
   {
@@ -35,7 +32,6 @@ const hallOfFameWinners: Winner[] = [
     name: "Arjun Kapoor",
     year: "2023",
     time: "1:41.89",
-    category: "Professional",
     avatar: "/racers/pfp3.png"
   },
   {
@@ -43,7 +39,6 @@ const hallOfFameWinners: Winner[] = [
     name: "Neha Gupta",
     year: "2023",
     time: "1:46.55",
-    category: "Junior",
     avatar: "/racers/pfp4.png"
   },
   {
@@ -51,7 +46,6 @@ const hallOfFameWinners: Winner[] = [
     name: "Vikram Singh",
     year: "2022",
     time: "1:43.76",
-    category: "Professional",
     avatar: "/racers/pfp5.png"
   }
 ];
@@ -64,7 +58,7 @@ export default function CompetitionPage() {
       <section className="relative py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-8 sm:mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-red-500 to-red-700 bg-clip-text text-transparent mb-3 sm:mb-4">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-3 sm:mb-4">
               Competition Rules
             </h2>
           </div>
@@ -72,7 +66,7 @@ export default function CompetitionPage() {
           <div className="grid sm:grid-cols-2 gap-4 sm:gap-6 mb-12 sm:mb-16">
             {/* Race Format */}
             <div className="bg-gradient-to-br from-black to-red-500/60 backdrop-blur border border-red-500/30 rounded-2xl p-5 sm:p-6 shadow-xl hover:shadow-2xl hover:shadow-red-500/20 transition-all duration-300">
-              <h3 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4 text-red-400">🏁 Race Format</h3>
+              <h3 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4 text-white">Race Format</h3>
               <ul className="space-y-2 sm:space-y-3 text-sm sm:text-base text-gray-300">
                 <li className="flex items-start space-x-2 sm:space-x-3">
                   <span className="text-red-500 mt-1">•</span>
@@ -95,7 +89,7 @@ export default function CompetitionPage() {
 
             {/* Scoring System */}
             <div className="bg-gradient-to-br from-black to-red-500/60 backdrop-blur border border-red-500/30 rounded-2xl p-5 sm:p-6 shadow-xl hover:shadow-2xl hover:shadow-red-500/20 transition-all duration-300">
-              <h3 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4 text-red-400">📊 Scoring System</h3>
+              <h3 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4 text-white">Scoring System</h3>
               <div className="grid grid-cols-2 gap-3 sm:gap-4 text-sm sm:text-base text-gray-300">
                 <div className="space-y-1.5 sm:space-y-2">
                   <p><strong>1st Place:</strong> 25 points</p>
@@ -118,7 +112,7 @@ export default function CompetitionPage() {
 
             {/* Technical Regulations */}
             <div className="bg-gradient-to-br from-black to-red-500/60 backdrop-blur border border-red-500/30 rounded-2xl p-5 sm:p-6 shadow-xl hover:shadow-2xl hover:shadow-red-500/20 transition-all duration-300">
-              <h3 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4 text-red-400">⚙️ Technical Regulations</h3>
+              <h3 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4 text-white">Technical Regulations</h3>
               <ul className="space-y-2 sm:space-y-3 text-sm sm:text-base text-gray-300">
                 <li className="flex items-start space-x-2 sm:space-x-3">
                   <span className="text-red-500 mt-1">•</span>
@@ -141,7 +135,7 @@ export default function CompetitionPage() {
 
             {/* Penalties */}
             <div className="bg-gradient-to-br from-black to-red-500/60 backdrop-blur border border-red-500/30 rounded-2xl p-5 sm:p-6 shadow-xl hover:shadow-2xl hover:shadow-red-500/20 transition-all duration-300">
-              <h3 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4 text-red-400">⚠️ Penalties</h3>
+              <h3 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4 text-white">Penalties</h3>
               <ul className="space-y-2 sm:space-y-3 text-sm sm:text-base text-gray-300">
                 <li className="flex items-start space-x-2 sm:space-x-3">
                   <span className="text-red-500 mt-1">•</span>
@@ -169,7 +163,7 @@ export default function CompetitionPage() {
       <section className="relative py-12 sm:py-16 bg-gray-800/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-8 sm:mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-red-500 to-red-700 bg-clip-text text-transparent mb-3 sm:mb-4">
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-3 sm:mb-4">
               Hall of Fame
             </h2>
             <p className="text-base sm:text-lg text-gray-400">Celebrating our champions and record holders</p>
@@ -178,23 +172,17 @@ export default function CompetitionPage() {
           {/* Current Record Holders */}
           <div className="bg-gradient-to-br from-black to-red-500/60 backdrop-blur border border-red-500/30 rounded-2xl p-6 sm:p-8 shadow-xl hover:shadow-2xl hover:shadow-red-500/20 transition-all duration-300 mb-8 sm:mb-12">
             <h3 className="text-2xl sm:text-3xl font-bold text-yellow-400 mb-4 sm:mb-6 text-center">🏆 Track Records</h3>
-            <div className="grid sm:grid-cols-3 gap-4 sm:gap-6">
+            <div className="grid sm:grid-cols-2 gap-4 sm:gap-6 max-w-3xl mx-auto">
               <div className="text-center p-4 sm:p-6 bg-black/40 rounded-xl border border-red-500/20">
-                <h4 className="text-base sm:text-lg font-semibold text-red-400 mb-1 sm:mb-2">Professional</h4>
+                <h4 className="text-base sm:text-lg font-semibold text-red-400 mb-1 sm:mb-2">Fastest Racer of the Day</h4>
+                <p className="text-2xl sm:text-3xl font-bold text-white mb-1">1:42.38</p>
+                <p className="text-sm sm:text-base text-gray-300">Rahul Sharma</p>
+                <p className="text-xs sm:text-sm text-gray-500">Today</p>
+              </div>
+              <div className="text-center p-4 sm:p-6 bg-black/40 rounded-xl border border-red-500/20">
+                <h4 className="text-base sm:text-lg font-semibold text-yellow-400 mb-1 sm:mb-2">Fastest Racer of the Venue</h4>
                 <p className="text-2xl sm:text-3xl font-bold text-white mb-1">1:41.89</p>
                 <p className="text-sm sm:text-base text-gray-300">Arjun Kapoor</p>
-                <p className="text-xs sm:text-sm text-gray-500">2023</p>
-              </div>
-              <div className="text-center p-4 sm:p-6 bg-black/40 rounded-xl border border-red-500/20">
-                <h4 className="text-base sm:text-lg font-semibold text-green-400 mb-1 sm:mb-2">Amateur</h4>
-                <p className="text-2xl sm:text-3xl font-bold text-white mb-1">1:44.12</p>
-                <p className="text-sm sm:text-base text-gray-300">Priya Patel</p>
-                <p className="text-xs sm:text-sm text-gray-500">2024</p>
-              </div>
-              <div className="text-center p-4 sm:p-6 bg-black/40 rounded-xl border border-red-500/20">
-                <h4 className="text-base sm:text-lg font-semibold text-blue-400 mb-1 sm:mb-2">Junior</h4>
-                <p className="text-2xl sm:text-3xl font-bold text-white mb-1">1:46.55</p>
-                <p className="text-sm sm:text-base text-gray-300">Neha Gupta</p>
                 <p className="text-xs sm:text-sm text-gray-500">2023</p>
               </div>
             </div>
@@ -223,16 +211,6 @@ export default function CompetitionPage() {
                     <span className="text-gray-400">Best Time:</span>
                     <span className="text-white font-semibold">{winner.time}</span>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-400">Category:</span>
-                    <span className={`font-semibold ${
-                      winner.category === "Professional" ? "text-red-400" :
-                      winner.category === "Amateur" ? "text-green-400" :
-                      "text-blue-400"
-                    }`}>
-                      {winner.category}
-                    </span>
-                  </div>
                 </div>
               </div>
             ))}
@@ -240,7 +218,7 @@ export default function CompetitionPage() {
 
           {/* Achievement Statistics */}
           <div className="bg-gradient-to-br from-black to-red-500/60 backdrop-blur border border-red-500/30 rounded-2xl p-6 sm:p-8 shadow-xl hover:shadow-2xl hover:shadow-red-500/20 transition-all duration-300">
-            <h3 className="text-2xl sm:text-3xl font-bold text-yellow-400 mb-4 sm:mb-6 text-center">📊 Championship Statistics</h3>
+            <h3 className="text-2xl sm:text-3xl font-bold text-yellow-400 mb-4 sm:mb-6 text-center">Championship Statistics</h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
               <div className="text-center">
                 <p className="text-3xl sm:text-4xl font-bold text-white mb-1 sm:mb-2">147</p>

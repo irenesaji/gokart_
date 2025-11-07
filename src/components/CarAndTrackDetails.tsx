@@ -37,7 +37,7 @@ export default function CarAndTrackDetails() {
         {/* Box 2: Fastest Racer of the Day */}
         <div className="bg-gradient-to-br from-black to-red-500/60 backdrop-blur rounded-2xl p-6 shadow-xl hover:shadow-2xl hover:shadow-red-500/20 transition-all duration-300 group border border-red-500/30">
           <div className="flex items-center gap-3 mb-6">
-            <div className="bg-amber-600 p-3 rounded-lg">
+            <div className="bg-amber-400 p-3 rounded-lg">
               <TrophyIcon className="h-6 w-6 text-gray-800" />
             </div>
             <h3 className="text-xl sm:text-2xl font-bold text-white">Today's Fastest Racer</h3>
@@ -53,9 +53,6 @@ export default function CarAndTrackDetails() {
             </div>
             <h4 className="text-lg sm:text-xl font-bold text-white">Reevan D Mello</h4>
             <p className="text-base sm:text-lg text-gray-300 mb-2">Lap Time: 42.15s</p>
-            <div className="bg-red-600/20 px-4 py-2 rounded-full">
-              <span className="text-red-300 font-medium">New Record!</span>
-            </div>
           </div>
         </div>
 
@@ -111,7 +108,7 @@ export default function CarAndTrackDetails() {
         {/* Box 5: Fastest Racer of the Venue */}
         <div className="bg-gradient-to-br from-black to-red-500/60 backdrop-blur rounded-2xl p-6 shadow-xl hover:shadow-2xl hover:shadow-red-500/20 transition-all duration-300 group border border-red-500/30">
           <div className="flex items-center gap-3 mb-6">
-            <div className="bg-amber-600 p-3 rounded-lg">
+            <div className="bg-amber-400 p-3 rounded-lg">
               <TrophyIcon className="h-6 w-6 text-gray-800" />
             </div>
             <h3 className="text-xl sm:text-2xl font-bold text-white">Venue Record Holder</h3>
@@ -150,9 +147,6 @@ export default function CarAndTrackDetails() {
               <h4 className="text-base sm:text-lg font-bold text-white mb-2">Weekends</h4>
               <p className="text-red-300 text-base sm:text-lg font-medium">10:00 AM – 11:00 PM</p>
             </div>
-          </div>
-          <div className="mt-6 bg-black/20 p-4 rounded-lg">
-            <p className="text-gray-300 text-sm sm:text-base">Last entry 30 minutes before closing</p>
           </div>
         </div>
       </div>
