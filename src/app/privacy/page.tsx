@@ -2,7 +2,7 @@
 export default function PrivacyPolicy() {
   return (
     <div className="min-h-screen bg-gray-900 text-white font-sans px-6 py-10 md:px-20 lg:px-40">
-      <h1 className="text-3xl md:text-4xl font-bold text-red-600 mb-6">
+      <h1 className="text-3xl md:text-4xl font-bold text-white mb-6">
         Privacy Policy
       </h1>
 
@@ -14,7 +14,7 @@ export default function PrivacyPolicy() {
         platforms.
       </p>
 
-      <h2 className="text-2xl font-semibold text-red-600 mb-3">
+      <h2 className="text-2xl font-semibold text-white mb-3">
         1. Information We Collect
       </h2>
       <ul className="list-disc list-inside mb-6 space-y-1 text-gray-300">
@@ -30,7 +30,7 @@ export default function PrivacyPolicy() {
         booking/order, subscribe to updates, or provide feedback.
       </p>
 
-      <h2 className="text-2xl font-semibold text-red-600 mb-3">
+      <h2 className="text-2xl font-semibold text-white mb-3">
         2. How We Use Your Information
       </h2>
       <ul className="list-disc list-inside mb-6 space-y-1 text-gray-300">
@@ -44,14 +44,14 @@ export default function PrivacyPolicy() {
         your personal data without consent.
       </p>
 
-      <h2 className="text-2xl font-semibold text-red-600 mb-3">3. Data Security</h2>
+      <h2 className="text-2xl font-semibold text-white mb-3">3. Data Security</h2>
       <ul className="list-disc list-inside mb-6 space-y-1 text-gray-300">
         <li>Encrypted and secure storage of data</li>
         <li>Restricted access to authorized personnel</li>
         <li>Industry-standard SSL and firewall protection</li>
       </ul>
 
-      <h2 className="text-2xl font-semibold text-red-600 mb-3">
+      <h2 className="text-2xl font-semibold text-white mb-3">
         4. Marketing Communication
       </h2>
       <p className="mb-3 text-gray-300">
@@ -73,23 +73,11 @@ export default function PrivacyPolicy() {
         <li>Changing preferences in your account settings</li>
       </ul>
 
-      <h2 className="text-2xl font-semibold text-red-600 mb-3">5. Policy Updates</h2>
+      <h2 className="text-2xl font-semibold text-white mb-3">5. Policy Updates</h2>
       <p className="mb-6 text-gray-300">
         This Privacy Policy may be updated periodically. The latest version will
         be available on our website/app.
       </p>
-
-      <h2 className="text-2xl font-semibold text-red-600 mb-3">Contact Us</h2>
-      <p className="mb-1 text-gray-300">
-        Email:{" "}
-        <a
-          href="mailto:support@vgo.com"
-          className="text-red-600 hover:text-gray-300"
-        >
-          support@vgo.com
-        </a>
-      </p>
-      <p className="text-gray-300">Phone: +91 XXXXX XXXXX</p>
     </div>
   );
 }

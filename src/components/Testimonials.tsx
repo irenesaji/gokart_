@@ -28,7 +28,7 @@ export default function Testimonials() {
         <div className="bg-gradient-to-br from-black to-red-500/60 backdrop-blur border border-red-500/30 shadow-xl hover:shadow-2xl hover:shadow-red-500/20 p-6 rounded-2xl space-y-4 transition-all duration-300">
             <div className="flex items-center space-x-3">
             <img
-                src="/testimonials/pfp2.png"
+                src="/testimonials/pfp2.avif"
                 alt="Arya Bhat"
                 className="h-12 w-12 rounded-full object-cover border-2 border-red-500/50"
             />
@@ -46,7 +46,7 @@ export default function Testimonials() {
         <div className="bg-gradient-to-br from-black to-red-500/60 backdrop-blur border border-red-500/30 shadow-xl hover:shadow-2xl hover:shadow-red-500/20 p-6 rounded-2xl space-y-4 transition-all duration-300">
             <div className="flex items-center space-x-3">
             <img
-                src="/testimonials/pfp3.png"
+                src="/testimonials/pfp3.avif"
                 alt="Soham Parekh"
                 className="h-12 w-12 rounded-full object-cover border-2 border-red-500/50"
             />

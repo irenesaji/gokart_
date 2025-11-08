@@ -1,12 +1,9 @@
 "use client";
 
-import SidebarLayout from "@/components/SidebarLayout";
 import AccountDetailsPage from "@/app/dashboard/account/page";
 
 export default function DashboardPage() {
-  return (
-    <SidebarLayout>
-      <AccountDetailsPage />
-    </SidebarLayout>
-  );
+  // Temporarily render the account page without the sidebar.
+  // SidebarLayout component remains in the codebase for future use.
+  return <AccountDetailsPage />;
 }
