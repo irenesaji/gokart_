@@ -10,37 +10,37 @@ const events = [
     title: "Friday Night Racing League",
     date: "Every Friday at 8 PM",
     description: "Compete against other racers for prizes and bragging rights!",
-    image: "/gallery/gallery1.jpg",
+    image: "/gallery/gallery1.avif",
   },
   {
     title: "Kids Racing Camp",
     date: "Starting July 15th",
     description: "A 2-week program to teach kids racing fundamentals and safety.",
-    image: "/gallery/gallery2.png",
+    image: "/gallery/gallery2.avif",
   },
   { 
     title: "Pro Drift Weekend",
     date: "August 10–12",
     description: "Watch the pros drift and learn advanced techniques.",
-    image: "/gallery/gallery3.jpeg",
+    image: "/gallery/gallery3.avif",
   },
   {
     title: "VGO grand prix",
     date: "Every Friday at 8 PM",
     description: "Buckle up for the VGO grand prix!",
-    image: "/gallery/gallery4.jpg",
+    image: "/gallery/gallery4.avif",
   },
   {
     title: "Speed Test",
     date: "Starting July 15th",
     description: "Measure your laps against others!",
-    image: "/gallery/gallery5.png",
+    image: "/gallery/gallery5.avif",
   },
   { 
     title: "Kart Building",
     date: "August 10–12",
     description: "Build your own go-kart!",
-    image: "/gallery/gallery6.jpg",
+    image: "/gallery/gallery6.avif",
   },
 ];
 
