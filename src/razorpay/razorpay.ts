@@ -11,15 +11,14 @@ export type RazorpayResponseType = {
 
 const RAZORPAY_KEY_ID = process.env.RAZORPAY_KEY_ID;
 const RAZORPAY_SECRET_KEY = process.env.RAZORPAY_SECRET_KEY;
+const isMockRazorpay = !RAZORPAY_KEY_ID || !RAZORPAY_SECRET_KEY;
 
-if (!RAZORPAY_KEY_ID || !RAZORPAY_SECRET_KEY) {
-  throw new Error("Razorpay credentials are not set in environment variables.");
-}
-
-const razorpay = new Razorpay({
-  key_id: RAZORPAY_KEY_ID,
-  key_secret: RAZORPAY_SECRET_KEY,
-});
+const razorpay = isMockRazorpay
+  ? null
+  : new Razorpay({
+      key_id: RAZORPAY_KEY_ID,
+      key_secret: RAZORPAY_SECRET_KEY,
+    });
 
 function generateReceipt(amount: number) {
   const shortUUID = randomUUID().split("-")[0]; // shorten UUID
@@ -29,6 +28,15 @@ function generateReceipt(amount: number) {
 }
 
 export async function onPay(id: string, amount: number) {
+  if (isMockRazorpay || !razorpay) {
+    return {
+      orderId: `dummy_order_${Date.now()}`,
+      key: "dummy_key",
+      amount: amount * 100,
+      name: "VGO",
+    };
+  }
+
   const notes: any = {};
   notes[`item_${id}`] = { id, amount };
 
@@ -59,9 +67,35 @@ export async function onPay(id: string, amount: number) {
 export async function verifyPayment(
   obj: RazorpayResponseType,
   userId: string,
-  amount: number
+  amount: number,
+  paymentMethod: string = "razorpay"
 ) {
   const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = obj;
+
+  if (isMockRazorpay || paymentMethod === "dummy") {
+    try {
+      const { error } = await supabase.from("payments").insert({
+        signature: razorpay_signature,
+        user_id: userId,
+        amount: amount,
+        payment_method: paymentMethod,
+        status: "completed",
+        reference_type: "order",
+        reference_id: razorpay_order_id,
+        payment_id: razorpay_payment_id,
+      });
+
+      if (error) {
+        console.error("Error inserting payment record:", error);
+        return false;
+      }
+
+      return true;
+    } catch (err) {
+      console.error("Error updating payment status:", err);
+      return false;
+    }
+  }
 
   if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
     return false;

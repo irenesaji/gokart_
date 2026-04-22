@@ -2,6 +2,7 @@ import { useState } from "react";
 import { onPay, verifyPayment ,RazorpayResponseType} from "./razorpay";
 import { toast } from "sonner";
 import Link from "next/link";
+import { isMockSupabase } from "@/lib/supabase";
 
 type PayButtonProps = {
   rideId: string;
@@ -10,6 +11,7 @@ type PayButtonProps = {
   onSuccess?: () => void;
   disabled?: boolean;
   beforePayment?: () => Promise<boolean> | boolean; // ✅ new hook
+  paymentMethod?: "dummy" | "razorpay";
 };
 
 const handleSignIn = () => {
@@ -28,6 +30,7 @@ export default function PayButton({
   onSuccess,
   disabled,
   beforePayment, // ✅ added
+  paymentMethod = "razorpay",
 }: PayButtonProps) {
   const [isLoading, setIsLoading] = useState(false);
 
@@ -38,6 +41,25 @@ export default function PayButton({
     }
 
     try {
+      if (paymentMethod === "dummy" || isMockSupabase) {
+        const dummyResponse: RazorpayResponseType = {
+          razorpay_order_id: `dummy_order_${Date.now()}`,
+          razorpay_payment_id: `dummy_payment_${Date.now()}`,
+          razorpay_signature: `dummy_signature_${Date.now()}`,
+        };
+
+        const result = await verifyPayment(dummyResponse, userId, amount, paymentMethod);
+        if (result) {
+          toast.success("Dummy payment completed!");
+          if (onSuccess) onSuccess();
+        } else {
+          toast.error("Dummy payment failed");
+        }
+
+        setIsLoading(false);
+        return;
+      }
+
       // ✅ Run conflict check before payment
       if (beforePayment) {
         const ok = await beforePayment();

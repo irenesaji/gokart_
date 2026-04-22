@@ -42,15 +42,20 @@ export default function PackagesSection() {
     staleTime: 5 * 60 * 1000, // 5 minutes
   });
 
+  type PaymentMethod = "dummy" | "razorpay";
+
   // booking modal states
   const [openBooking, setOpenBooking] = useState(false);
   const [selectedRide, setSelectedRide] = useState<Ride | null>(null);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [dob, setDob] = useState("");
   const [location, setLocation] = useState("Mangaluru");
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [people, setPeople] = useState(1);
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("dummy");
   const [successOpen, setSuccessOpen] = useState(false);
 
   const [bookedSlots, setBookedSlots] = useState<Booking[]>([]);
@@ -67,10 +72,13 @@ export default function PackagesSection() {
     setSelectedRide(ride);
     setName("");
     setPhone("");
+    setEmail("");
+    setDob("");
     setLocation("Mangaluru");
     setDate("");
     setTime("");
     setPeople(1);
+    setPaymentMethod("dummy");
     setBookedSlots([]);
     setOpenBooking(true);
   };
@@ -97,7 +105,7 @@ export default function PackagesSection() {
 
     return (
       data?.some(
-        (b) =>
+        (b: Booking) =>
           (startTime >= b.start_time && startTime < b.end_time) ||
           (endTime > b.start_time && endTime <= b.end_time) ||
           (startTime <= b.start_time && endTime >= b.end_time)
@@ -106,7 +114,7 @@ export default function PackagesSection() {
   };
 
   const handleBookingAfterPayment = async () => {
-    if (!name || !phone || !selectedRide || !date || !time) {
+    if (!name || !phone || !email || !dob || !selectedRide || !date || !time) {
       alert("Please fill all required fields");
       return;
     }
@@ -145,6 +153,10 @@ export default function PackagesSection() {
         user_id: userId,
         name: name,
         phone: phone,
+        email: email,
+        dob: dob,
+        people: people,
+        payment_method: paymentMethod,
         location: location,
       },
     ]);
@@ -255,6 +267,19 @@ export default function PackagesSection() {
                       onChange={(e) => setPhone(e.target.value)}
                       className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder:text-gray-500 focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors"
                     />
+                    <input
+                      type="email"
+                      placeholder="Email Address"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white placeholder:text-gray-500 focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors"
+                    />
+                    <input
+                      type="date"
+                      value={dob}
+                      onChange={(e) => setDob(e.target.value)}
+                      className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors"
+                    />
                     <select
                       value={location}
                       onChange={(e) => setLocation(e.target.value)}
@@ -278,6 +303,15 @@ export default function PackagesSection() {
                         className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors"
                       />
                     </div>
+
+                      <select
+                        value={paymentMethod}
+                        onChange={(e) => setPaymentMethod(e.target.value as PaymentMethod)}
+                        className="w-full bg-gray-800/50 border border-gray-700 rounded-lg px-4 py-3 text-white focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors"
+                      >
+                        <option value="dummy">Dummy Payment (Test)</option>
+                        <option value="razorpay">Razorpay</option>
+                      </select>
 
                     <div className="bg-gray-800/50 rounded-lg p-4 border border-gray-700 flex items-center justify-between">
                       <span className="text-gray-300">Number of People</span>
@@ -319,7 +353,8 @@ export default function PackagesSection() {
                 rideId={selectedRide.ride_id}
                 amount={selectedRide.price * people}
                 userId={userId}
-                disabled={userId ? !name || !phone || !date || !time : false}
+                paymentMethod={paymentMethod}
+                disabled={userId ? !name || !phone || !email || !dob || !date || !time : false}
                 beforePayment={async () => {
                   if (!userId) return true;
 

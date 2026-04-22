@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Menu, X } from 'lucide-react'
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import supabase from "@/lib/supabase"
-import type { User } from '@supabase/supabase-js'
+import type { Session, User } from '@supabase/supabase-js'
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -18,7 +18,7 @@ export default function Navbar() {
     }
     getUser()
 
-    const { data: authListener } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: authListener } = supabase.auth.onAuthStateChange((_event: string, session: Session | null) => {
       setUser(session?.user ?? null)
     })
 
@@ -43,6 +43,7 @@ export default function Navbar() {
     { href: '/about', label: 'About Us' },
     { href: '/competition', label: 'Competition' },
     { href: '/events', label: 'Events' },
+    { href: '/book', label: 'Pre-Booking' },
     { href: '/faq', label: 'FAQs' },
     { href: '/contact', label: 'Contact' },
   ], [])
@@ -69,7 +70,10 @@ export default function Navbar() {
               key={href}
               href={href} 
               prefetch={true}
-              className="relative text-base font-medium transition-all duration-300 hover:scale-105 hover:drop-shadow-[0_0_8px_rgba(239,68,68,0.6)] before:absolute before:bottom-0 before:left-0 before:w-0 before:h-0.5 before:bg-gradient-to-r before:from-red-400 before:to-neutral-50 before:transition-all before:duration-300 hover:before:w-full"
+              className={href === '/book'
+                ? 'rounded-full border border-red-400 bg-red-500/15 px-4 py-2 text-base font-semibold text-white transition-all duration-300 hover:scale-105 hover:bg-red-500/25 hover:drop-shadow-[0_0_10px_rgba(239,68,68,0.7)]'
+                : 'relative text-base font-medium transition-all duration-300 hover:scale-105 hover:drop-shadow-[0_0_8px_rgba(239,68,68,0.6)] before:absolute before:bottom-0 before:left-0 before:w-0 before:h-0.5 before:bg-gradient-to-r before:from-red-400 before:to-neutral-50 before:transition-all before:duration-300 hover:before:w-full'
+              }
             >
               {label}
             </Link>
@@ -134,7 +138,10 @@ export default function Navbar() {
               <Link 
                 key={href}
                 href={href} 
-                className="w-full max-w-xs text-center text-xl font-medium text-white hover:text-red-500 hover:bg-white/85 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_25px_4px_rgba(255,0,0,0.6)] transform py-4 px-10 shadow-[0_0_15px_2px_rgba(255,0,0,0.4)] border border-red-500 rounded-xl"
+                className={href === '/book'
+                  ? 'w-full max-w-xs text-center text-xl font-semibold text-white bg-red-500/20 hover:bg-red-500/35 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_25px_4px_rgba(255,0,0,0.6)] transform py-4 px-10 shadow-[0_0_15px_2px_rgba(255,0,0,0.4)] border border-red-400 rounded-xl'
+                  : 'w-full max-w-xs text-center text-xl font-medium text-white hover:text-red-500 hover:bg-white/85 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_25px_4px_rgba(255,0,0,0.6)] transform py-4 px-10 shadow-[0_0_15px_2px_rgba(255,0,0,0.4)] border border-red-500 rounded-xl'
+                }
                 onClick={closeMobileMenu}
                 prefetch={true}
               >

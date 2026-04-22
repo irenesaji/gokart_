@@ -8,8 +8,8 @@ import PhoneInput from "@/components/PhoneInput";
 
 export default function LoginPage() {
   const router = useRouter();
-  const [phone, setPhone] = useState('');
-  const [otp, setOtp] = useState('');
+  const [phone, setPhone] = useState('+917306100556');
+  const [otp, setOtp] = useState('1111');
   const [otpSent, setOtpSent] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);

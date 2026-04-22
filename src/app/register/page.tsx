@@ -165,8 +165,8 @@ export default function RegisterPage() {
     setVerifyLoading(true);
 
     // Validate OTP format
-    if (!otp || otp.length !== 6) {
-      setError("Please enter a valid 6-digit OTP.");
+    if (!otp || otp.length < 4 || otp.length > 6) {
+      setError("Please enter a valid OTP (4 to 6 digits).");
       setVerifyLoading(false);
       return;
     }
@@ -282,7 +282,7 @@ export default function RegisterPage() {
               {/* OTP Input */}
               <input
                 type="text"
-                placeholder="Enter 6-digit OTP"
+                placeholder="Enter OTP"
                 value={otp}
                 onChange={(e) => {
                   const value = e.target.value.replace(/\D/g, "").slice(0, 6);
@@ -291,14 +291,14 @@ export default function RegisterPage() {
                 }}
                 required
                 maxLength={6}
-                pattern="\d{6}"
+                pattern="\d{4,6}"
               />
 
               {/* Verify OTP Button */}
               <button
                 type="button"
                 onClick={handleVerifyOTP}
-                disabled={!otp || otp.length !== 6 || verifyLoading}
+                disabled={!otp || otp.length < 4 || otp.length > 6 || verifyLoading}
                 className={verifyLoading ? "loading" : ""}
               >
                 {verifyLoading ? "Verifying..." : "Verify OTP"}
